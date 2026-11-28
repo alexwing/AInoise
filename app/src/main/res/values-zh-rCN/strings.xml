@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_save">保存</string>
+    <string name="action_save_as">另存为</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_rename">重命名</string>
+    <string name="action_continue">继续</string>
+    <string name="action_not_now">暂不</string>
+    <string name="action_adjust">调整</string>
+    <string name="action_play">播放</string>
+    <string name="action_pause">暂停</string>
+    <string name="action_resume">继续播放</string>
+    <string name="action_stop">停止</string>
+    <string name="action_previous">上一个</string>
+    <string name="action_next">下一个</string>
+
+    <string name="percent_format">%1$d%%</string>
+    <string name="unit_db">%1$d dB</string>
+    <string name="unit_seconds_decimal">%1$.1f 秒</string>
+    <string name="unit_seconds_whole">%1$.0f 秒</string>
+    <string name="unit_minutes_short">%1$d 分钟</string>
+    <string name="range_format">%1$s - %2$s</string>
+
+    <string name="home_title">选择混音</string>
+    <string name="section_user_mixes">我的混音</string>
+    <string name="section_factory_mixes">内置</string>
+    <string name="create_mix_title">创建混音</string>
+    <string name="create_mix_hint">从零开始</string>
+    <string name="rename_mix_title">重命名混音</string>
+    <string name="delete_mix_title">删除混音</string>
+    <string name="delete_mix_message">要删除“%1$s”吗？此操作无法撤销。</string>
+    <string name="mix_card_more_options">%1$s 的更多选项</string>
+    <string name="mix_card_selected">已选择</string>
+    <string name="mix_empty">空混音</string>
+
+    <string name="status_playing">播放中</string>
+    <string name="status_paused">已暂停</string>
+    <string name="status_paused_other_app">已被其他应用暂停</string>
+    <string name="status_playing_adaptive">播放中 · 自适应模式</string>
+    <string name="status_timer_remaining">%1$s 后关闭</string>
+    <string name="status_modified_suffix">%1$s · 已修改</string>
+    <string name="status_with_timer_minutes">%1$s · %2$d 分钟后关闭</string>
+
+    <string name="editor_back">返回混音列表</string>
+    <string name="editor_note_unsaved">未保存</string>
+    <string name="editor_note_modified">与已保存版本不同</string>
+    <string name="editor_empty_mix">混音为空，请添加声音。</string>
+    <string name="editor_add_sound">添加声音</string>
+    <string name="editor_master_volume">主音量</string>
+    <string name="save_dialog_title">保存混音</string>
+    <string name="name_field_label">名称</string>
+    <string name="mix_saved">已保存“%1$s”</string>
+    <string name="section_expanded">已展开</string>
+    <string name="section_collapsed">已收起</string>
+    <string name="mix_default_name">我的混音</string>
+    <string name="mix_new_name">新混音</string>
+    <string name="mix_name_factory_conflict">%1$s（我的）</string>
+
+    <string name="layer_mute">静音此声音层</string>
+    <string name="layer_unmute">取消静音此声音层</string>
+    <string name="layer_remove">移除此声音层</string>
+    <string name="layer_show_ranges">显示自适应范围</string>
+    <string name="layer_hide_ranges">隐藏范围</string>
+    <string name="param_volume">音量</string>
+    <string name="param_intensity">强度</string>
+    <string name="param_frequency">音调</string>
+    <string name="layer_adaptive">自适应</string>
+    <string name="range_volume">音量 最小-最大</string>
+    <string name="range_intensity">强度 最小-最大</string>
+    <string name="range_frequency">音调 最小-最大</string>
+    <string name="param_value_playing">%1$s  ·  当前 %2$s</string>
+
+    <string name="timer_title">睡眠定时</string>
+    <string name="timer_available_while_playing">播放时可用</string>
+    <string name="summary_off">关闭</string>
+
+    <string name="adaptive_title">自适应模式</string>
+    <string name="adaptive_description">通过麦克风聆听周围的噪音，并调整混音来掩盖噪音。麦克风音频不会被录制，也不会离开设备。</string>
+    <string name="adaptive_summary_on">已开启 · 灵敏度 %1$s</string>
+    <string name="adaptive_sensitivity">灵敏度</string>
+    <string name="adaptive_quiet_level">安静环境（最小值）</string>
+    <string name="adaptive_loud_level">嘈杂环境（最大值）</string>
+    <string name="adaptive_attack">噪音升高时的反应</string>
+    <string name="adaptive_release">噪音降低时的反应</string>
+    <string name="adaptive_mic_idle">麦克风未启用。</string>
+    <string name="adaptive_press_play">点按播放，开始检测环境噪音。</string>
+    <string name="meter_ambient">环境</string>
+    <string name="meter_low">低频</string>
+    <string name="meter_mid">中频</string>
+    <string name="meter_high">高频</string>
+    <string name="meter_drive">增强</string>
+    <string name="mic_denied_hint">没有麦克风权限，自适应模式无法工作。你可以在系统设置中授予权限。</string>
+    <string name="mic_permission_title">麦克风权限</string>
+    <string name="mic_permission_message">自适应模式会检测周围的噪音，据此调高或调低各个声音，以更好地掩盖噪音。麦克风音频不会被录制，也不会离开设备，只计算音量等级。没有此权限，应用同样可以使用，只是混音保持固定。</string>
+
+    <string name="error_audio_start">无法启动音频（是否有其他应用正在使用？）</string>
+    <string name="error_audio_stopped">音频因错误而停止。</string>
+    <string name="mic_background_blocked">系统不允许在后台使用麦克风。请打开应用，并重新开启自适应模式。</string>
+    <string name="mic_open_failed">无法打开麦克风。</string>
+    <string name="mic_lost">麦克风已中断，混音将恢复为手动设置的值。</string>
+
+    <string name="notif_channel_name">播放</string>
+    <string name="notif_channel_description">声音播放期间显示的常驻通知</string>
+
+    <string name="sound_white">白噪音</string>
+    <string name="sound_pink">粉红噪音</string>
+    <string name="sound_brown">棕色噪音</string>
+    <string name="sound_rain">雨声</string>
+    <string name="sound_wind">风声</string>
+    <string name="sound_waves">海浪</string>
+    <string name="sound_underwater">水下</string>
+    <string name="sound_city">城市</string>
+    <string name="sound_crickets">蟋蟀</string>
+    <string name="sound_birds">鸟鸣</string>
+    <string name="sound_frogs">蛙鸣</string>
+    <string name="sound_bowls">西藏颂钵</string>
+    <string name="sound_chimes">风铃</string>
+    <string name="sound_pad">氛围合成音</string>
+
+    <string name="preset_light_rain">细雨</string>
+    <string name="preset_heavy_rain">大雨</string>
+    <string name="preset_seashore">海边</string>
+    <string name="preset_wind">风声</string>
+    <string name="preset_windy_coast">海风</string>
+    <string name="preset_deep_brown">深沉棕噪</string>
+    <string name="preset_pink_sleep">助眠粉噪</string>
+    <string name="preset_mask_voices">掩盖人声</string>
+    <string name="preset_underwater">水下</string>
+    <string name="preset_calm_reef">宁静珊瑚礁</string>
+    <string name="preset_distant_city">远处的城市</string>
+    <string name="preset_rain_city">城市雨夜</string>
+    <string name="preset_summer_night">夏夜</string>
+    <string name="preset_forest_dawn">森林黎明</string>
+    <string name="preset_bowls">颂钵</string>
+    <string name="preset_zen_garden">禅意庭院</string>
+    <string name="preset_drift">漂流</string>
+</resources>

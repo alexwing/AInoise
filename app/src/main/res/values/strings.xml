@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand name: never translated. -->
+    <string name="app_name" translatable="false">AInoise</string>
+
+    <!-- ===== Common actions ===== -->
+    <string name="action_save">Save</string>
+    <string name="action_save_as">Save as</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_not_now">Not now</string>
+    <!-- Button on the "now playing" bar that opens the mix editor. -->
+    <string name="action_adjust">Adjust</string>
+    <!-- Media control labels: content descriptions, notification actions and media session. -->
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_previous">Previous</string>
+    <string name="action_next">Next</string>
+
+    <!-- ===== Numbers and units ===== -->
+    <!-- Percentage, e.g. "75 %". Adapt spacing to the language convention. -->
+    <string name="percent_format">%1$d %%</string>
+    <!-- Decibels, e.g. "-45 dB". -->
+    <string name="unit_db">%1$d dB</string>
+    <!-- Seconds with one decimal, e.g. "2.5 s". -->
+    <string name="unit_seconds_decimal">%1$.1f s</string>
+    <!-- Seconds without decimals, e.g. "30 s". -->
+    <string name="unit_seconds_whole">%1$.0f s</string>
+    <!-- Minutes, abbreviated, e.g. "30 min". -->
+    <string name="unit_minutes_short">%1$d min</string>
+    <!-- Range between two percentages, e.g. "20 % - 80 %". -->
+    <string name="range_format">%1$s - %2$s</string>
+
+    <!-- ===== Home screen ===== -->
+    <string name="home_title">Choose a mix</string>
+    <string name="section_user_mixes">Your mixes</string>
+    <!-- Section with the mixes that ship with the app (not created by the user). -->
+    <string name="section_factory_mixes">Built-in</string>
+    <string name="create_mix_title">Create mix</string>
+    <string name="create_mix_hint">Start from scratch</string>
+    <string name="rename_mix_title">Rename mix</string>
+    <string name="delete_mix_title">Delete mix</string>
+    <!-- %1$s is the name of the mix. -->
+    <string name="delete_mix_message">Delete “%1$s”? This cannot be undone.</string>
+    <!-- Content description of the three-dot menu on a mix card. %1$s is the mix name. -->
+    <string name="mix_card_more_options">More options for %1$s</string>
+    <!-- State of a mix card: it is the loaded mix but is not playing. -->
+    <string name="mix_card_selected">Selected</string>
+    <!-- Shown when a mix has no layers. -->
+    <string name="mix_empty">Empty mix</string>
+
+    <!-- ===== Playback status (now playing bar, editor header, notification) ===== -->
+    <string name="status_playing">Playing</string>
+    <string name="status_paused">Paused</string>
+    <!-- Playback is paused because another app took over the audio (e.g. a call); it resumes by itself. -->
+    <string name="status_paused_other_app">Paused by another app</string>
+    <!-- Notification: playing with the adaptive mode listening to the microphone. -->
+    <string name="status_playing_adaptive">Playing · adaptive mode</string>
+    <!-- Sleep timer countdown. %1$s is a clock time such as "12:05" or "1:02:03". -->
+    <string name="status_timer_remaining">Turns off in %1$s</string>
+    <!-- Appends a note to a status text. %1$s is the status, e.g. "Playing · modified". -->
+    <string name="status_modified_suffix">%1$s · modified</string>
+    <!-- Notification: appends the sleep timer to the status. %1$s is the status, %2$d the minutes left. -->
+    <string name="status_with_timer_minutes">%1$s · turns off in %2$d min</string>
+
+    <!-- ===== Editor ===== -->
+    <string name="editor_back">Back to mixes</string>
+    <string name="editor_note_unsaved">Not saved</string>
+    <string name="editor_note_modified">Modified from the saved version</string>
+    <string name="editor_empty_mix">The mix is empty. Add a sound.</string>
+    <string name="editor_add_sound">Add sound</string>
+    <string name="editor_master_volume">Master volume</string>
+    <string name="save_dialog_title">Save mix</string>
+    <string name="name_field_label">Name</string>
+    <!-- Snackbar after saving. %1$s is the mix name. -->
+    <string name="mix_saved">Saved “%1$s”</string>
+    <!-- Accessibility state of a collapsible section. -->
+    <string name="section_expanded">Expanded</string>
+    <string name="section_collapsed">Collapsed</string>
+    <!-- Default name proposed for a mix saved without a name. -->
+    <string name="mix_default_name">My mix</string>
+    <!-- Name given to a brand-new empty mix. -->
+    <string name="mix_new_name">New mix</string>
+    <!-- Name of a user mix that clashes with a built-in one. %1$s is the name the user typed. -->
+    <string name="mix_name_factory_conflict">%1$s (mine)</string>
+
+    <!-- ===== Layer card ===== -->
+    <string name="layer_mute">Mute layer</string>
+    <string name="layer_unmute">Unmute layer</string>
+    <string name="layer_remove">Remove layer</string>
+    <string name="layer_show_ranges">Show adaptive ranges</string>
+    <string name="layer_hide_ranges">Hide ranges</string>
+    <string name="param_volume">Volume</string>
+    <string name="param_intensity">Intensity</string>
+    <!-- Pitch / brightness of the sound (low to high tone). Not a radio frequency. -->
+    <string name="param_frequency">Frequency</string>
+    <!-- Switch: the layer adjusts itself automatically to the ambient noise (see adaptive mode). -->
+    <string name="layer_adaptive">Adaptive</string>
+    <string name="range_volume">Volume min-max</string>
+    <string name="range_intensity">Intensity min-max</string>
+    <!-- Pitch / brightness range. Not a radio frequency. -->
+    <string name="range_frequency">Frequency min-max</string>
+    <!-- Slider value while adaptive mode is moving it. %1$s is the value set by the user, %2$s the value currently playing. -->
+    <string name="param_value_playing">%1$s  ·  playing %2$s</string>
+
+    <!-- ===== Sleep timer ===== -->
+    <string name="timer_title">Sleep timer</string>
+    <string name="timer_available_while_playing">Available while playing</string>
+    <!-- Summary of a feature that is switched off (sleep timer and adaptive mode). -->
+    <string name="summary_off">Off</string>
+
+    <!-- ===== Adaptive mode ===== -->
+    <string name="adaptive_title">Adaptive mode</string>
+    <string name="adaptive_description">Listens to the noise around you with the microphone and adjusts the mix to mask it. The microphone audio is never recorded and never leaves the device.</string>
+    <!-- Summary when enabled. %1$s is a percentage. -->
+    <string name="adaptive_summary_on">On · sensitivity %1$s</string>
+    <string name="adaptive_sensitivity">Sensitivity</string>
+    <!-- Slider for the ambient level considered quiet (the minimum). -->
+    <string name="adaptive_quiet_level">Quiet environment (minimum)</string>
+    <!-- Slider for the ambient level considered loud (the maximum). -->
+    <string name="adaptive_loud_level">Loud environment (maximum)</string>
+    <string name="adaptive_attack">Reaction when noise rises</string>
+    <string name="adaptive_release">Reaction when noise falls</string>
+    <string name="adaptive_mic_idle">Microphone inactive.</string>
+    <string name="adaptive_press_play">Press play to start measuring the environment.</string>
+    <string name="meter_ambient">Ambient</string>
+    <!-- Share of ambient energy in the low (bass), mid and high (treble) frequency bands. -->
+    <string name="meter_low">Lows</string>
+    <string name="meter_mid">Mids</string>
+    <string name="meter_high">Highs</string>
+    <!-- Technical term: how strongly adaptive mode is currently boosting the mix. Keep short. -->
+    <string name="meter_drive">Drive</string>
+    <string name="mic_denied_hint">Adaptive mode cannot work without microphone permission. You can grant it in the system settings.</string>
+    <string name="mic_permission_title">Microphone permission</string>
+    <string name="mic_permission_message">Adaptive mode measures the noise around you to raise or lower the sounds and mask it better. The microphone audio is never recorded and never leaves the device: only levels are computed. Without the permission the app works the same, with a fixed mix.</string>
+
+    <!-- ===== Errors and messages from the audio controller ===== -->
+    <string name="error_audio_start">Could not start the audio (is another app using it?)</string>
+    <string name="error_audio_stopped">The audio stopped because of an error.</string>
+    <string name="mic_background_blocked">The system does not allow using the microphone in the background. Open the app and turn adaptive mode on again.</string>
+    <string name="mic_open_failed">Could not open the microphone.</string>
+    <string name="mic_lost">The microphone was lost; the mix goes back to the manual values.</string>
+
+    <!-- ===== Notification and media session ===== -->
+    <string name="notif_channel_name">Playback</string>
+    <string name="notif_channel_description">Persistent notification while the noise is playing</string>
+
+    <!-- ===== Sound types (layers) ===== -->
+    <string name="sound_white">White noise</string>
+    <string name="sound_pink">Pink noise</string>
+    <string name="sound_brown">Brown noise</string>
+    <string name="sound_rain">Rain</string>
+    <string name="sound_wind">Wind</string>
+    <string name="sound_waves">Waves</string>
+    <string name="sound_underwater">Underwater</string>
+    <string name="sound_city">City</string>
+    <string name="sound_crickets">Crickets</string>
+    <string name="sound_birds">Birds</string>
+    <string name="sound_frogs">Frogs</string>
+    <!-- Tibetan singing bowls (struck or rubbed metal bowls). -->
+    <string name="sound_bowls">Singing bowls</string>
+    <!-- Wind chimes / small hanging bells. -->
+    <string name="sound_chimes">Chimes</string>
+    <!-- Ambient pad: a sustained, slowly evolving synthesizer sound. -->
+    <string name="sound_pad">Ambient pad</string>
+
+    <!-- ===== Built-in mix names ===== -->
+    <string name="preset_light_rain">Light rain</string>
+    <string name="preset_heavy_rain">Heavy rain</string>
+    <string name="preset_seashore">Seashore</string>
+    <string name="preset_wind">Wind</string>
+    <string name="preset_windy_coast">Windy coast</string>
+    <!-- Brown noise (deep, low rumble), not the colour. -->
+    <string name="preset_deep_brown">Deep brown</string>
+    <!-- Pink noise tuned for falling asleep. -->
+    <string name="preset_pink_sleep">Pink for sleeping</string>
+    <!-- Mix designed to cover up the sound of voices (speech masking). -->
+    <string name="preset_mask_voices">Mask voices</string>
+    <string name="preset_underwater">Underwater</string>
+    <string name="preset_calm_reef">Calm reef</string>
+    <string name="preset_distant_city">Distant city</string>
+    <string name="preset_rain_city">Rain in the city</string>
+    <string name="preset_summer_night">Summer night</string>
+    <string name="preset_forest_dawn">Forest dawn</string>
+    <!-- Tibetan singing bowls with a soft ambient pad. -->
+    <string name="preset_bowls">Singing bowls</string>
+    <string name="preset_zen_garden">Zen garden</string>
+    <!-- Slow, floating, drifting ambient pad. -->
+    <string name="preset_drift">Drift</string>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_save">Salvar</string>
+    <string name="action_save_as">Salvar como</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_rename">Renomear</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_not_now">Agora não</string>
+    <string name="action_adjust">Ajustar</string>
+    <string name="action_play">Reproduzir</string>
+    <string name="action_pause">Pausar</string>
+    <string name="action_resume">Retomar</string>
+    <string name="action_stop">Parar</string>
+    <string name="action_previous">Anterior</string>
+    <string name="action_next">Próximo</string>
+
+    <string name="percent_format">%1$d%%</string>
+    <string name="unit_db">%1$d dB</string>
+    <string name="unit_seconds_decimal">%1$.1f s</string>
+    <string name="unit_seconds_whole">%1$.0f s</string>
+    <string name="unit_minutes_short">%1$d min</string>
+    <string name="range_format">%1$s - %2$s</string>
+
+    <string name="home_title">Escolha um mix</string>
+    <string name="section_user_mixes">Seus mixes</string>
+    <string name="section_factory_mixes">Predefinidos</string>
+    <string name="create_mix_title">Criar mix</string>
+    <string name="create_mix_hint">Comece do zero</string>
+    <string name="rename_mix_title">Renomear mix</string>
+    <string name="delete_mix_title">Excluir mix</string>
+    <string name="delete_mix_message">Excluir “%1$s”? Não é possível desfazer.</string>
+    <string name="mix_card_more_options">Mais opções de %1$s</string>
+    <string name="mix_card_selected">Selecionado</string>
+    <string name="mix_empty">Mix vazio</string>
+
+    <string name="status_playing">Tocando</string>
+    <string name="status_paused">Em pausa</string>
+    <string name="status_paused_other_app">Em pausa por outro app</string>
+    <string name="status_playing_adaptive">Tocando · modo adaptativo</string>
+    <string name="status_timer_remaining">Desliga em %1$s</string>
+    <string name="status_modified_suffix">%1$s · modificado</string>
+    <string name="status_with_timer_minutes">%1$s · desliga em %2$d min</string>
+
+    <string name="editor_back">Voltar aos mixes</string>
+    <string name="editor_note_unsaved">Não salvo</string>
+    <string name="editor_note_modified">Modificado em relação à versão salva</string>
+    <string name="editor_empty_mix">O mix está vazio. Adicione um som.</string>
+    <string name="editor_add_sound">Adicionar som</string>
+    <string name="editor_master_volume">Volume geral</string>
+    <string name="save_dialog_title">Salvar mix</string>
+    <string name="name_field_label">Nome</string>
+    <string name="mix_saved">“%1$s” salvo</string>
+    <string name="section_expanded">Expandido</string>
+    <string name="section_collapsed">Recolhido</string>
+    <string name="mix_default_name">Meu mix</string>
+    <string name="mix_new_name">Novo mix</string>
+    <string name="mix_name_factory_conflict">%1$s (meu)</string>
+
+    <string name="layer_mute">Silenciar camada</string>
+    <string name="layer_unmute">Reativar som da camada</string>
+    <string name="layer_remove">Remover camada</string>
+    <string name="layer_show_ranges">Mostrar faixas adaptativas</string>
+    <string name="layer_hide_ranges">Ocultar faixas</string>
+    <string name="param_volume">Volume</string>
+    <string name="param_intensity">Intensidade</string>
+    <string name="param_frequency">Frequência</string>
+    <string name="layer_adaptive">Adaptativa</string>
+    <string name="range_volume">Volume mín-máx</string>
+    <string name="range_intensity">Intensidade mín-máx</string>
+    <string name="range_frequency">Frequência mín-máx</string>
+    <string name="param_value_playing">%1$s  ·  tocando %2$s</string>
+
+    <string name="timer_title">Timer de desligamento</string>
+    <string name="timer_available_while_playing">Disponível durante a reprodução</string>
+    <string name="summary_off">Desativado</string>
+
+    <string name="adaptive_title">Modo adaptativo</string>
+    <string name="adaptive_description">Ouve o ruído ao seu redor pelo microfone e ajusta o mix para mascará-lo. O áudio do microfone nunca é gravado e nunca sai do dispositivo.</string>
+    <string name="adaptive_summary_on">Ativado · sensibilidade %1$s</string>
+    <string name="adaptive_sensitivity">Sensibilidade</string>
+    <string name="adaptive_quiet_level">Ambiente silencioso (mínimo)</string>
+    <string name="adaptive_loud_level">Ambiente barulhento (máximo)</string>
+    <string name="adaptive_attack">Reação quando o ruído aumenta</string>
+    <string name="adaptive_release">Reação quando o ruído diminui</string>
+    <string name="adaptive_mic_idle">Microfone inativo.</string>
+    <string name="adaptive_press_play">Toque em reproduzir para começar a medir o ambiente.</string>
+    <string name="meter_ambient">Ambiente</string>
+    <string name="meter_low">Graves</string>
+    <string name="meter_mid">Médios</string>
+    <string name="meter_high">Agudos</string>
+    <string name="meter_drive">Boost</string>
+    <string name="mic_denied_hint">Sem a permissão do microfone, o modo adaptativo não funciona. Você pode concedê-la nas configurações do sistema.</string>
+    <string name="mic_permission_title">Permissão do microfone</string>
+    <string name="mic_permission_message">O modo adaptativo mede o ruído ao seu redor para aumentar ou diminuir os sons e mascará-lo melhor. O áudio do microfone nunca é gravado e nunca sai do dispositivo: apenas os níveis são calculados. Sem a permissão, o app funciona igual, com um mix fixo.</string>
+
+    <string name="error_audio_start">Não foi possível iniciar o áudio (outro app está usando?)</string>
+    <string name="error_audio_stopped">O áudio parou por causa de um erro.</string>
+    <string name="mic_background_blocked">O sistema não permite usar o microfone em segundo plano. Abra o app e ative o modo adaptativo novamente.</string>
+    <string name="mic_open_failed">Não foi possível abrir o microfone.</string>
+    <string name="mic_lost">O microfone foi perdido; o mix volta aos valores manuais.</string>
+
+    <string name="notif_channel_name">Reprodução</string>
+    <string name="notif_channel_description">Notificação persistente enquanto o ruído toca</string>
+
+    <string name="sound_white">Ruído branco</string>
+    <string name="sound_pink">Ruído rosa</string>
+    <string name="sound_brown">Ruído marrom</string>
+    <string name="sound_rain">Chuva</string>
+    <string name="sound_wind">Vento</string>
+    <string name="sound_waves">Ondas</string>
+    <string name="sound_underwater">Subaquático</string>
+    <string name="sound_city">Cidade</string>
+    <string name="sound_crickets">Grilos</string>
+    <string name="sound_birds">Pássaros</string>
+    <string name="sound_frogs">Sapos</string>
+    <string name="sound_bowls">Tigelas tibetanas</string>
+    <string name="sound_chimes">Sinos de vento</string>
+    <string name="sound_pad">Pad ambiente</string>
+
+    <string name="preset_light_rain">Chuva fraca</string>
+    <string name="preset_heavy_rain">Chuva forte</string>
+    <string name="preset_seashore">Beira-mar</string>
+    <string name="preset_wind">Vento</string>
+    <string name="preset_windy_coast">Costa ventosa</string>
+    <string name="preset_deep_brown">Marrom profundo</string>
+    <string name="preset_pink_sleep">Rosa para dormir</string>
+    <string name="preset_mask_voices">Mascarar vozes</string>
+    <string name="preset_underwater">Debaixo d\'água</string>
+    <string name="preset_calm_reef">Recife tranquilo</string>
+    <string name="preset_distant_city">Cidade distante</string>
+    <string name="preset_rain_city">Chuva na cidade</string>
+    <string name="preset_summer_night">Noite de verão</string>
+    <string name="preset_forest_dawn">Amanhecer na floresta</string>
+    <string name="preset_bowls">Tigelas tibetanas</string>
+    <string name="preset_zen_garden">Jardim zen</string>
+    <string name="preset_drift">À deriva</string>
+</resources>

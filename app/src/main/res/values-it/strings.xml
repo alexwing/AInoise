@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_save">Salva</string>
+    <string name="action_save_as">Salva con nome</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_rename">Rinomina</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_not_now">Non ora</string>
+    <string name="action_adjust">Regola</string>
+    <string name="action_play">Riproduci</string>
+    <string name="action_pause">Pausa</string>
+    <string name="action_resume">Riprendi</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_previous">Precedente</string>
+    <string name="action_next">Successivo</string>
+
+    <string name="percent_format">%1$d%%</string>
+    <string name="unit_db">%1$d dB</string>
+    <string name="unit_seconds_decimal">%1$.1f s</string>
+    <string name="unit_seconds_whole">%1$.0f s</string>
+    <string name="unit_minutes_short">%1$d min</string>
+    <string name="range_format">%1$s - %2$s</string>
+
+    <string name="home_title">Scegli un mix</string>
+    <string name="section_user_mixes">I tuoi mix</string>
+    <string name="section_factory_mixes">Predefiniti</string>
+    <string name="create_mix_title">Crea mix</string>
+    <string name="create_mix_hint">Parti da zero</string>
+    <string name="rename_mix_title">Rinomina mix</string>
+    <string name="delete_mix_title">Elimina mix</string>
+    <string name="delete_mix_message">Eliminare «%1$s»? L\'azione non si può annullare.</string>
+    <string name="mix_card_more_options">Altre opzioni per %1$s</string>
+    <string name="mix_card_selected">Selezionato</string>
+    <string name="mix_empty">Mix vuoto</string>
+
+    <string name="status_playing">In riproduzione</string>
+    <string name="status_paused">In pausa</string>
+    <string name="status_paused_other_app">In pausa per un\'altra app</string>
+    <string name="status_playing_adaptive">In riproduzione · modalità adattiva</string>
+    <string name="status_timer_remaining">Si spegne tra %1$s</string>
+    <string name="status_modified_suffix">%1$s · modificato</string>
+    <string name="status_with_timer_minutes">%1$s · si spegne tra %2$d min</string>
+
+    <string name="editor_back">Torna ai mix</string>
+    <string name="editor_note_unsaved">Non salvato</string>
+    <string name="editor_note_modified">Modificato rispetto alla versione salvata</string>
+    <string name="editor_empty_mix">Il mix è vuoto. Aggiungi un suono.</string>
+    <string name="editor_add_sound">Aggiungi suono</string>
+    <string name="editor_master_volume">Volume generale</string>
+    <string name="save_dialog_title">Salva mix</string>
+    <string name="name_field_label">Nome</string>
+    <string name="mix_saved">«%1$s» salvato</string>
+    <string name="section_expanded">Espansa</string>
+    <string name="section_collapsed">Compressa</string>
+    <string name="mix_default_name">Il mio mix</string>
+    <string name="mix_new_name">Nuovo mix</string>
+    <string name="mix_name_factory_conflict">%1$s (mio)</string>
+
+    <string name="layer_mute">Silenzia livello</string>
+    <string name="layer_unmute">Riattiva livello</string>
+    <string name="layer_remove">Rimuovi livello</string>
+    <string name="layer_show_ranges">Mostra intervalli adattivi</string>
+    <string name="layer_hide_ranges">Nascondi intervalli</string>
+    <string name="param_volume">Volume</string>
+    <string name="param_intensity">Intensità</string>
+    <string name="param_frequency">Tono</string>
+    <string name="layer_adaptive">Adattivo</string>
+    <string name="range_volume">Volume min-max</string>
+    <string name="range_intensity">Intensità min-max</string>
+    <string name="range_frequency">Tono min-max</string>
+    <string name="param_value_playing">%1$s  ·  in corso %2$s</string>
+
+    <string name="timer_title">Timer di spegnimento</string>
+    <string name="timer_available_while_playing">Disponibile durante la riproduzione</string>
+    <string name="summary_off">Off</string>
+
+    <string name="adaptive_title">Modalità adattiva</string>
+    <string name="adaptive_description">Ascolta il rumore intorno a te con il microfono e regola il mix per coprirlo. L\'audio del microfono non viene mai registrato e non lascia mai il dispositivo.</string>
+    <string name="adaptive_summary_on">Attiva · sensibilità %1$s</string>
+    <string name="adaptive_sensitivity">Sensibilità</string>
+    <string name="adaptive_quiet_level">Ambiente silenzioso (minimo)</string>
+    <string name="adaptive_loud_level">Ambiente rumoroso (massimo)</string>
+    <string name="adaptive_attack">Reazione quando il rumore sale</string>
+    <string name="adaptive_release">Reazione quando il rumore scende</string>
+    <string name="adaptive_mic_idle">Microfono inattivo.</string>
+    <string name="adaptive_press_play">Premi play per iniziare a misurare l\'ambiente.</string>
+    <string name="meter_ambient">Ambiente</string>
+    <string name="meter_low">Bassi</string>
+    <string name="meter_mid">Medi</string>
+    <string name="meter_high">Alti</string>
+    <string name="meter_drive">Boost</string>
+    <string name="mic_denied_hint">Senza il permesso del microfono la modalità adattiva non può funzionare. Puoi concederlo nelle impostazioni di sistema.</string>
+    <string name="mic_permission_title">Permesso del microfono</string>
+    <string name="mic_permission_message">La modalità adattiva misura il rumore intorno a te per alzare o abbassare i suoni e coprirlo meglio. L\'audio del microfono non viene mai registrato e non lascia il dispositivo: vengono calcolati solo i livelli. Senza il permesso l\'app funziona allo stesso modo, con un mix fisso.</string>
+
+    <string name="error_audio_start">Impossibile avviare l\'audio (lo sta usando un\'altra app?)</string>
+    <string name="error_audio_stopped">L\'audio si è interrotto a causa di un errore.</string>
+    <string name="mic_background_blocked">Il sistema non consente di usare il microfono in background. Apri l\'app e riattiva la modalità adattiva.</string>
+    <string name="mic_open_failed">Impossibile aprire il microfono.</string>
+    <string name="mic_lost">Il microfono è andato perso; il mix torna ai valori manuali.</string>
+
+    <string name="notif_channel_name">Riproduzione</string>
+    <string name="notif_channel_description">Notifica persistente mentre il rumore è in riproduzione</string>
+
+    <string name="sound_white">Rumore bianco</string>
+    <string name="sound_pink">Rumore rosa</string>
+    <string name="sound_brown">Rumore marrone</string>
+    <string name="sound_rain">Pioggia</string>
+    <string name="sound_wind">Vento</string>
+    <string name="sound_waves">Onde</string>
+    <string name="sound_underwater">Sott\'acqua</string>
+    <string name="sound_city">Città</string>
+    <string name="sound_crickets">Grilli</string>
+    <string name="sound_birds">Uccelli</string>
+    <string name="sound_frogs">Rane</string>
+    <string name="sound_bowls">Campane tibetane</string>
+    <string name="sound_chimes">Campanelli</string>
+    <string name="sound_pad">Pad ambient</string>
+
+    <string name="preset_light_rain">Pioggia leggera</string>
+    <string name="preset_heavy_rain">Pioggia forte</string>
+    <string name="preset_seashore">Battigia</string>
+    <string name="preset_wind">Vento</string>
+    <string name="preset_windy_coast">Costa ventosa</string>
+    <string name="preset_deep_brown">Marrone profondo</string>
+    <string name="preset_pink_sleep">Rosa per dormire</string>
+    <string name="preset_mask_voices">Copri le voci</string>
+    <string name="preset_underwater">Sott\'acqua</string>
+    <string name="preset_calm_reef">Barriera tranquilla</string>
+    <string name="preset_distant_city">Città lontana</string>
+    <string name="preset_rain_city">Pioggia in città</string>
+    <string name="preset_summer_night">Notte d\'estate</string>
+    <string name="preset_forest_dawn">Alba nel bosco</string>
+    <string name="preset_bowls">Campane tibetane</string>
+    <string name="preset_zen_garden">Giardino zen</string>
+    <string name="preset_drift">Deriva</string>
+</resources>

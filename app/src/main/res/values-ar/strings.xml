@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_save">حفظ</string>
+    <string name="action_save_as">حفظ باسم</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_rename">إعادة تسمية</string>
+    <string name="action_continue">متابعة</string>
+    <string name="action_not_now">ليس الآن</string>
+    <string name="action_adjust">ضبط</string>
+    <string name="action_play">تشغيل</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+    <string name="action_resume">استئناف</string>
+    <string name="action_stop">إيقاف</string>
+    <string name="action_previous">السابق</string>
+    <string name="action_next">التالي</string>
+
+    <string name="percent_format">%1$d%%</string>
+    <string name="unit_db">%1$d ديسيبل</string>
+    <string name="unit_seconds_decimal">%1$.1f ث</string>
+    <string name="unit_seconds_whole">%1$.0f ث</string>
+    <string name="unit_minutes_short">%1$d د</string>
+    <string name="range_format">%1$s - %2$s</string>
+
+    <string name="home_title">اختر مزيجًا</string>
+    <string name="section_user_mixes">مزيجاتك</string>
+    <string name="section_factory_mixes">مدمجة</string>
+    <string name="create_mix_title">إنشاء مزيج</string>
+    <string name="create_mix_hint">ابدأ من الصفر</string>
+    <string name="rename_mix_title">إعادة تسمية المزيج</string>
+    <string name="delete_mix_title">حذف المزيج</string>
+    <string name="delete_mix_message">هل تريد حذف «%1$s»؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="mix_card_more_options">خيارات أخرى لـ%1$s</string>
+    <string name="mix_card_selected">محدد</string>
+    <string name="mix_empty">مزيج فارغ</string>
+
+    <string name="status_playing">قيد التشغيل</string>
+    <string name="status_paused">متوقف مؤقتًا</string>
+    <string name="status_paused_other_app">متوقف مؤقتًا بسبب تطبيق آخر</string>
+    <string name="status_playing_adaptive">قيد التشغيل · الوضع التكيفي</string>
+    <string name="status_timer_remaining">يتوقف بعد %1$s</string>
+    <string name="status_modified_suffix">%1$s · معدَّل</string>
+    <string name="status_with_timer_minutes">%1$s · يتوقف بعد %2$d د</string>
+
+    <string name="editor_back">العودة إلى المزيجات</string>
+    <string name="editor_note_unsaved">غير محفوظ</string>
+    <string name="editor_note_modified">معدَّل عن النسخة المحفوظة</string>
+    <string name="editor_empty_mix">المزيج فارغ. أضف صوتًا.</string>
+    <string name="editor_add_sound">إضافة صوت</string>
+    <string name="editor_master_volume">مستوى الصوت العام</string>
+    <string name="save_dialog_title">حفظ المزيج</string>
+    <string name="name_field_label">الاسم</string>
+    <string name="mix_saved">تم حفظ «%1$s»</string>
+    <string name="section_expanded">موسَّع</string>
+    <string name="section_collapsed">مطوي</string>
+    <string name="mix_default_name">مزيجي</string>
+    <string name="mix_new_name">مزيج جديد</string>
+    <string name="mix_name_factory_conflict">%1$s (خاص بي)</string>
+
+    <string name="layer_mute">كتم الطبقة</string>
+    <string name="layer_unmute">إلغاء كتم الطبقة</string>
+    <string name="layer_remove">إزالة الطبقة</string>
+    <string name="layer_show_ranges">إظهار النطاقات التكيفية</string>
+    <string name="layer_hide_ranges">إخفاء النطاقات</string>
+    <string name="param_volume">مستوى الصوت</string>
+    <string name="param_intensity">الشدة</string>
+    <string name="param_frequency">حدّة الصوت</string>
+    <string name="layer_adaptive">تكيفي</string>
+    <string name="range_volume">مستوى الصوت: الأدنى - الأعلى</string>
+    <string name="range_intensity">الشدة: الأدنى - الأعلى</string>
+    <string name="range_frequency">حدّة الصوت: الأدنى - الأعلى</string>
+    <string name="param_value_playing">%1$s  ·  الحالي %2$s</string>
+
+    <string name="timer_title">مؤقت النوم</string>
+    <string name="timer_available_while_playing">متاح أثناء التشغيل</string>
+    <string name="summary_off">متوقف</string>
+
+    <string name="adaptive_title">الوضع التكيفي</string>
+    <string name="adaptive_description">يصغي إلى الضجيج من حولك عبر الميكروفون ويعدّل المزيج لإخفائه. لا يُسجَّل صوت الميكروفون ولا يغادر الجهاز أبدًا.</string>
+    <string name="adaptive_summary_on">مفعّل · الحساسية %1$s</string>
+    <string name="adaptive_sensitivity">الحساسية</string>
+    <string name="adaptive_quiet_level">بيئة هادئة (الحد الأدنى)</string>
+    <string name="adaptive_loud_level">بيئة صاخبة (الحد الأقصى)</string>
+    <string name="adaptive_attack">الاستجابة عند ارتفاع الضجيج</string>
+    <string name="adaptive_release">الاستجابة عند انخفاض الضجيج</string>
+    <string name="adaptive_mic_idle">الميكروفون غير نشط.</string>
+    <string name="adaptive_press_play">اضغط على تشغيل لبدء قياس الضجيج المحيط.</string>
+    <string name="meter_ambient">المحيط</string>
+    <string name="meter_low">الجهير</string>
+    <string name="meter_mid">المتوسط</string>
+    <string name="meter_high">الحاد</string>
+    <string name="meter_drive">التعزيز</string>
+    <string name="mic_denied_hint">لا يعمل الوضع التكيفي بدون إذن الميكروفون. يمكنك منحه من إعدادات النظام.</string>
+    <string name="mic_permission_title">إذن الميكروفون</string>
+    <string name="mic_permission_message">يقيس الوضع التكيفي الضجيج من حولك لرفع الأصوات أو خفضها وإخفائه بشكل أفضل. لا يُسجَّل صوت الميكروفون ولا يغادر الجهاز، وإنما تُحسب المستويات فقط. وبدون الإذن يعمل التطبيق كالمعتاد بمزيج ثابت.</string>
+
+    <string name="error_audio_start">تعذّر بدء الصوت (هل يستخدمه تطبيق آخر؟)</string>
+    <string name="error_audio_stopped">توقف الصوت بسبب خطأ.</string>
+    <string name="mic_background_blocked">لا يسمح النظام باستخدام الميكروفون في الخلفية. افتح التطبيق وفعّل الوضع التكيفي مرة أخرى.</string>
+    <string name="mic_open_failed">تعذّر فتح الميكروفون.</string>
+    <string name="mic_lost">فُقد الاتصال بالميكروفون، وسيعود المزيج إلى القيم اليدوية.</string>
+
+    <string name="notif_channel_name">التشغيل</string>
+    <string name="notif_channel_description">إشعار دائم أثناء تشغيل الضجيج</string>
+
+    <string name="sound_white">ضجيج أبيض</string>
+    <string name="sound_pink">ضجيج وردي</string>
+    <string name="sound_brown">ضجيج بني</string>
+    <string name="sound_rain">مطر</string>
+    <string name="sound_wind">رياح</string>
+    <string name="sound_waves">أمواج</string>
+    <string name="sound_underwater">تحت الماء</string>
+    <string name="sound_city">مدينة</string>
+    <string name="sound_crickets">صراصير الليل</string>
+    <string name="sound_birds">طيور</string>
+    <string name="sound_frogs">ضفادع</string>
+    <string name="sound_bowls">الأوعية التبتية</string>
+    <string name="sound_chimes">أجراس الرياح</string>
+    <string name="sound_pad">صوت محيطي ممتد</string>
+
+    <string name="preset_light_rain">مطر خفيف</string>
+    <string name="preset_heavy_rain">مطر غزير</string>
+    <string name="preset_seashore">شاطئ البحر</string>
+    <string name="preset_wind">رياح</string>
+    <string name="preset_windy_coast">ساحل عاصف</string>
+    <string name="preset_deep_brown">بني عميق</string>
+    <string name="preset_pink_sleep">وردي للنوم</string>
+    <string name="preset_mask_voices">إخفاء الأصوات</string>
+    <string name="preset_underwater">تحت الماء</string>
+    <string name="preset_calm_reef">شعاب هادئة</string>
+    <string name="preset_distant_city">مدينة بعيدة</string>
+    <string name="preset_rain_city">مطر في المدينة</string>
+    <string name="preset_summer_night">ليلة صيف</string>
+    <string name="preset_forest_dawn">فجر في الغابة</string>
+    <string name="preset_bowls">الأوعية التبتية</string>
+    <string name="preset_zen_garden">حديقة زن</string>
+    <string name="preset_drift">انجراف</string>
+</resources>

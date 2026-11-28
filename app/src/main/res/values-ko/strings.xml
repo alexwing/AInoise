@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_save">저장</string>
+    <string name="action_save_as">다른 이름으로 저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_rename">이름 변경</string>
+    <string name="action_continue">계속</string>
+    <string name="action_not_now">나중에</string>
+    <string name="action_adjust">조정</string>
+    <string name="action_play">재생</string>
+    <string name="action_pause">일시정지</string>
+    <string name="action_resume">다시 재생</string>
+    <string name="action_stop">정지</string>
+    <string name="action_previous">이전</string>
+    <string name="action_next">다음</string>
+
+    <string name="percent_format">%1$d%%</string>
+    <string name="unit_db">%1$d dB</string>
+    <string name="unit_seconds_decimal">%1$.1f초</string>
+    <string name="unit_seconds_whole">%1$.0f초</string>
+    <string name="unit_minutes_short">%1$d분</string>
+    <string name="range_format">%1$s - %2$s</string>
+
+    <string name="home_title">믹스 선택</string>
+    <string name="section_user_mixes">내 믹스</string>
+    <string name="section_factory_mixes">기본 제공</string>
+    <string name="create_mix_title">믹스 만들기</string>
+    <string name="create_mix_hint">처음부터 시작</string>
+    <string name="rename_mix_title">믹스 이름 변경</string>
+    <string name="delete_mix_title">믹스 삭제</string>
+    <string name="delete_mix_message">“%1$s”을(를) 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="mix_card_more_options">%1$s 더보기 옵션</string>
+    <string name="mix_card_selected">선택됨</string>
+    <string name="mix_empty">빈 믹스</string>
+
+    <string name="status_playing">재생 중</string>
+    <string name="status_paused">일시정지됨</string>
+    <string name="status_paused_other_app">다른 앱 때문에 일시정지됨</string>
+    <string name="status_playing_adaptive">재생 중 · 적응형 모드</string>
+    <string name="status_timer_remaining">%1$s 후 꺼짐</string>
+    <string name="status_modified_suffix">%1$s · 수정됨</string>
+    <string name="status_with_timer_minutes">%1$s · %2$d분 후 꺼짐</string>
+
+    <string name="editor_back">믹스 목록으로</string>
+    <string name="editor_note_unsaved">저장 안 됨</string>
+    <string name="editor_note_modified">저장된 버전에서 수정됨</string>
+    <string name="editor_empty_mix">믹스가 비어 있습니다. 사운드를 추가하세요.</string>
+    <string name="editor_add_sound">사운드 추가</string>
+    <string name="editor_master_volume">마스터 볼륨</string>
+    <string name="save_dialog_title">믹스 저장</string>
+    <string name="name_field_label">이름</string>
+    <string name="mix_saved">“%1$s”을(를) 저장했습니다</string>
+    <string name="section_expanded">펼쳐짐</string>
+    <string name="section_collapsed">접힘</string>
+    <string name="mix_default_name">내 믹스</string>
+    <string name="mix_new_name">새 믹스</string>
+    <string name="mix_name_factory_conflict">%1$s (내 것)</string>
+
+    <string name="layer_mute">레이어 음소거</string>
+    <string name="layer_unmute">레이어 음소거 해제</string>
+    <string name="layer_remove">레이어 삭제</string>
+    <string name="layer_show_ranges">적응형 범위 보기</string>
+    <string name="layer_hide_ranges">범위 숨기기</string>
+    <string name="param_volume">볼륨</string>
+    <string name="param_intensity">강도</string>
+    <string name="param_frequency">음높이</string>
+    <string name="layer_adaptive">적응형</string>
+    <string name="range_volume">볼륨 최소-최대</string>
+    <string name="range_intensity">강도 최소-최대</string>
+    <string name="range_frequency">음높이 최소-최대</string>
+    <string name="param_value_playing">%1$s  ·  현재 %2$s</string>
+
+    <string name="timer_title">수면 타이머</string>
+    <string name="timer_available_while_playing">재생 중에 사용할 수 있습니다</string>
+    <string name="summary_off">꺼짐</string>
+
+    <string name="adaptive_title">적응형 모드</string>
+    <string name="adaptive_description">마이크로 주변 소음을 듣고, 소음이 덜 들리도록 믹스를 조정합니다. 마이크 오디오는 녹음되지 않으며 기기 밖으로 전송되지 않습니다.</string>
+    <string name="adaptive_summary_on">켜짐 · 감도 %1$s</string>
+    <string name="adaptive_sensitivity">감도</string>
+    <string name="adaptive_quiet_level">조용한 환경 (최소)</string>
+    <string name="adaptive_loud_level">시끄러운 환경 (최대)</string>
+    <string name="adaptive_attack">소음이 커질 때의 반응</string>
+    <string name="adaptive_release">소음이 작아질 때의 반응</string>
+    <string name="adaptive_mic_idle">마이크가 꺼져 있습니다.</string>
+    <string name="adaptive_press_play">재생을 누르면 주변 소음 측정을 시작합니다.</string>
+    <string name="meter_ambient">주변</string>
+    <string name="meter_low">저음</string>
+    <string name="meter_mid">중음</string>
+    <string name="meter_high">고음</string>
+    <string name="meter_drive">드라이브</string>
+    <string name="mic_denied_hint">마이크 권한이 없으면 적응형 모드를 사용할 수 없습니다. 시스템 설정에서 권한을 허용할 수 있습니다.</string>
+    <string name="mic_permission_title">마이크 권한</string>
+    <string name="mic_permission_message">적응형 모드는 주변 소음을 측정해 사운드를 키우거나 줄이고, 소음을 더 잘 가려 줍니다. 마이크 오디오는 녹음되지 않으며 기기 밖으로 전송되지 않고, 소리 크기만 계산합니다. 권한이 없어도 앱은 고정된 믹스로 똑같이 작동합니다.</string>
+
+    <string name="error_audio_start">오디오를 시작하지 못했습니다 (다른 앱이 사용 중일 수 있습니다)</string>
+    <string name="error_audio_stopped">오류로 인해 오디오가 중지되었습니다.</string>
+    <string name="mic_background_blocked">시스템에서 백그라운드 마이크 사용을 허용하지 않습니다. 앱을 열고 적응형 모드를 다시 켜 주세요.</string>
+    <string name="mic_open_failed">마이크를 열지 못했습니다.</string>
+    <string name="mic_lost">마이크 연결이 끊겨 믹스가 수동 설정값으로 돌아갑니다.</string>
+
+    <string name="notif_channel_name">재생</string>
+    <string name="notif_channel_description">소리가 재생되는 동안 표시되는 상시 알림</string>
+
+    <string name="sound_white">화이트 노이즈</string>
+    <string name="sound_pink">핑크 노이즈</string>
+    <string name="sound_brown">브라운 노이즈</string>
+    <string name="sound_rain">빗소리</string>
+    <string name="sound_wind">바람</string>
+    <string name="sound_waves">파도</string>
+    <string name="sound_underwater">물속</string>
+    <string name="sound_city">도시</string>
+    <string name="sound_crickets">귀뚜라미</string>
+    <string name="sound_birds">새소리</string>
+    <string name="sound_frogs">개구리</string>
+    <string name="sound_bowls">티베트 싱잉볼</string>
+    <string name="sound_chimes">윈드차임</string>
+    <string name="sound_pad">앰비언트 패드</string>
+
+    <string name="preset_light_rain">가랑비</string>
+    <string name="preset_heavy_rain">폭우</string>
+    <string name="preset_seashore">바닷가</string>
+    <string name="preset_wind">바람</string>
+    <string name="preset_windy_coast">바람 부는 해안</string>
+    <string name="preset_deep_brown">깊은 브라운</string>
+    <string name="preset_pink_sleep">숙면용 핑크</string>
+    <string name="preset_mask_voices">말소리 가리기</string>
+    <string name="preset_underwater">물속</string>
+    <string name="preset_calm_reef">고요한 산호초</string>
+    <string name="preset_distant_city">먼 도시</string>
+    <string name="preset_rain_city">비 오는 도시</string>
+    <string name="preset_summer_night">여름밤</string>
+    <string name="preset_forest_dawn">숲속의 새벽</string>
+    <string name="preset_bowls">싱잉볼</string>
+    <string name="preset_zen_garden">선(禪) 정원</string>
+    <string name="preset_drift">표류</string>
+</resources>

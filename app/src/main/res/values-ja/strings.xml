@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_save">保存</string>
+    <string name="action_save_as">名前を付けて保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_delete">削除</string>
+    <string name="action_rename">名前を変更</string>
+    <string name="action_continue">続ける</string>
+    <string name="action_not_now">今はしない</string>
+    <string name="action_adjust">調整</string>
+    <string name="action_play">再生</string>
+    <string name="action_pause">一時停止</string>
+    <string name="action_resume">再開</string>
+    <string name="action_stop">停止</string>
+    <string name="action_previous">前へ</string>
+    <string name="action_next">次へ</string>
+
+    <string name="percent_format">%1$d%%</string>
+    <string name="unit_db">%1$d dB</string>
+    <string name="unit_seconds_decimal">%1$.1f 秒</string>
+    <string name="unit_seconds_whole">%1$.0f 秒</string>
+    <string name="unit_minutes_short">%1$d 分</string>
+    <string name="range_format">%1$s - %2$s</string>
+
+    <string name="home_title">ミックスを選択</string>
+    <string name="section_user_mixes">マイミックス</string>
+    <string name="section_factory_mixes">プリセット</string>
+    <string name="create_mix_title">ミックスを作成</string>
+    <string name="create_mix_hint">ゼロから始める</string>
+    <string name="rename_mix_title">ミックス名の変更</string>
+    <string name="delete_mix_title">ミックスを削除</string>
+    <string name="delete_mix_message">「%1$s」を削除しますか？この操作は取り消せません。</string>
+    <string name="mix_card_more_options">%1$sのその他のオプション</string>
+    <string name="mix_card_selected">選択中</string>
+    <string name="mix_empty">空のミックス</string>
+
+    <string name="status_playing">再生中</string>
+    <string name="status_paused">一時停止中</string>
+    <string name="status_paused_other_app">他のアプリにより一時停止中</string>
+    <string name="status_playing_adaptive">再生中 · アダプティブモード</string>
+    <string name="status_timer_remaining">%1$s後にオフ</string>
+    <string name="status_modified_suffix">%1$s · 変更あり</string>
+    <string name="status_with_timer_minutes">%1$s · %2$d分後にオフ</string>
+
+    <string name="editor_back">ミックス一覧に戻る</string>
+    <string name="editor_note_unsaved">未保存</string>
+    <string name="editor_note_modified">保存済みの内容から変更されています</string>
+    <string name="editor_empty_mix">ミックスが空です。サウンドを追加してください。</string>
+    <string name="editor_add_sound">サウンドを追加</string>
+    <string name="editor_master_volume">マスター音量</string>
+    <string name="save_dialog_title">ミックスを保存</string>
+    <string name="name_field_label">名前</string>
+    <string name="mix_saved">「%1$s」を保存しました</string>
+    <string name="section_expanded">展開済み</string>
+    <string name="section_collapsed">折りたたみ済み</string>
+    <string name="mix_default_name">マイミックス</string>
+    <string name="mix_new_name">新しいミックス</string>
+    <string name="mix_name_factory_conflict">%1$s（自分用）</string>
+
+    <string name="layer_mute">レイヤーをミュート</string>
+    <string name="layer_unmute">レイヤーのミュートを解除</string>
+    <string name="layer_remove">レイヤーを削除</string>
+    <string name="layer_show_ranges">アダプティブ範囲を表示</string>
+    <string name="layer_hide_ranges">範囲を非表示</string>
+    <string name="param_volume">音量</string>
+    <string name="param_intensity">強さ</string>
+    <string name="param_frequency">音の高さ</string>
+    <string name="layer_adaptive">アダプティブ</string>
+    <string name="range_volume">音量 最小〜最大</string>
+    <string name="range_intensity">強さ 最小〜最大</string>
+    <string name="range_frequency">音の高さ 最小〜最大</string>
+    <string name="param_value_playing">%1$s  ·  再生中 %2$s</string>
+
+    <string name="timer_title">スリープタイマー</string>
+    <string name="timer_available_while_playing">再生中に利用できます</string>
+    <string name="summary_off">オフ</string>
+
+    <string name="adaptive_title">アダプティブモード</string>
+    <string name="adaptive_description">マイクで周囲の騒音を聞き取り、ミックスを調整して騒音を和らげます。マイクの音声は録音されず、端末の外に送信されることもありません。</string>
+    <string name="adaptive_summary_on">オン · 感度 %1$s</string>
+    <string name="adaptive_sensitivity">感度</string>
+    <string name="adaptive_quiet_level">静かな環境（最小）</string>
+    <string name="adaptive_loud_level">騒がしい環境（最大）</string>
+    <string name="adaptive_attack">騒音が大きくなったときの反応</string>
+    <string name="adaptive_release">騒音が小さくなったときの反応</string>
+    <string name="adaptive_mic_idle">マイクは停止中です。</string>
+    <string name="adaptive_press_play">再生を押すと、周囲の測定を開始します。</string>
+    <string name="meter_ambient">周囲</string>
+    <string name="meter_low">低音</string>
+    <string name="meter_mid">中音</string>
+    <string name="meter_high">高音</string>
+    <string name="meter_drive">ドライブ</string>
+    <string name="mic_denied_hint">マイクの許可がないと、アダプティブモードは使えません。システム設定で許可できます。</string>
+    <string name="mic_permission_title">マイクの許可</string>
+    <string name="mic_permission_message">アダプティブモードは周囲の騒音を測定し、サウンドの音量を上げ下げして、騒音をより自然に和らげます。マイクの音声は録音されず、端末の外にも送信されません。計算されるのは音量レベルだけです。許可がなくても、固定のミックスで同じように使えます。</string>
+
+    <string name="error_audio_start">オーディオを開始できませんでした（他のアプリが使用中の可能性があります）</string>
+    <string name="error_audio_stopped">エラーのため、オーディオが停止しました。</string>
+    <string name="mic_background_blocked">システムの制限により、バックグラウンドではマイクを使用できません。アプリを開き、アダプティブモードをもう一度オンにしてください。</string>
+    <string name="mic_open_failed">マイクを開けませんでした。</string>
+    <string name="mic_lost">マイクが切断されたため、ミックスは手動の設定値に戻ります。</string>
+
+    <string name="notif_channel_name">再生</string>
+    <string name="notif_channel_description">ノイズの再生中に表示される常駐通知</string>
+
+    <string name="sound_white">ホワイトノイズ</string>
+    <string name="sound_pink">ピンクノイズ</string>
+    <string name="sound_brown">ブラウンノイズ</string>
+    <string name="sound_rain">雨</string>
+    <string name="sound_wind">風</string>
+    <string name="sound_waves">波</string>
+    <string name="sound_underwater">水中</string>
+    <string name="sound_city">街</string>
+    <string name="sound_crickets">コオロギ</string>
+    <string name="sound_birds">鳥</string>
+    <string name="sound_frogs">カエル</string>
+    <string name="sound_bowls">チベタンボウル</string>
+    <string name="sound_chimes">ウィンドチャイム</string>
+    <string name="sound_pad">アンビエントパッド</string>
+
+    <string name="preset_light_rain">小雨</string>
+    <string name="preset_heavy_rain">大雨</string>
+    <string name="preset_seashore">波打ち際</string>
+    <string name="preset_wind">風</string>
+    <string name="preset_windy_coast">風の吹く海岸</string>
+    <string name="preset_deep_brown">深いブラウン</string>
+    <string name="preset_pink_sleep">眠りのピンク</string>
+    <string name="preset_mask_voices">話し声を消す</string>
+    <string name="preset_underwater">水の中</string>
+    <string name="preset_calm_reef">穏やかなサンゴ礁</string>
+    <string name="preset_distant_city">遠くの街</string>
+    <string name="preset_rain_city">雨の街</string>
+    <string name="preset_summer_night">夏の夜</string>
+    <string name="preset_forest_dawn">森の夜明け</string>
+    <string name="preset_bowls">チベタンボウル</string>
+    <string name="preset_zen_garden">禅の庭</string>
+    <string name="preset_drift">漂う</string>
+</resources>

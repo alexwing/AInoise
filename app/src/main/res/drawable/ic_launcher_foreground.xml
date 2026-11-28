@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cinco barras centradas en y=54, dentro de la zona segura de 66dp. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,46h6v16h-6z
+            M38,39h6v30h-6z
+            M48,32h6v44h-6z
+            M58,39h6v30h-6z
+            M68,46h6v16h-6z" />
+</vector>
