@@ -107,3 +107,7 @@ clicks.
 
 A personal project, built with a lot of help from AI coding agents. Translations other than English and
 Spanish are machine-made and have not been reviewed by native speakers — corrections are welcome.
+
+## License
+
+[MIT](LICENSE)
