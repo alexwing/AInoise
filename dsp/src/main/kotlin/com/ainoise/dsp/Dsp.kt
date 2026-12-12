@@ -153,5 +153,41 @@ object Presets {
             ),
             masterVolume = 0.7f,
         ),
+        Mix(
+            "Ciudad de noche",
+            listOf(
+                layer("city", SoundType.CITY, 0.5f, 0.45f, 0.4f, ParamRange(0.3f, 0.85f)),
+                layer("cars", SoundType.CARS, 0.6f, 0.5f, 0.5f, ParamRange(0.3f, 0.85f)),
+                layer("crowd", SoundType.CROWD, 0.25f, 0.4f, 0.45f, ParamRange(0.1f, 0.5f)),
+                layer("footsteps", SoundType.FOOTSTEPS, 0.35f, 0.4f, 0.4f, ParamRange(0.15f, 0.6f)),
+                layer("wind", SoundType.WIND, 0.15f, 0.3f, 0.4f, ParamRange(0.05f, 0.4f), ParamRange(0.1f, 0.5f)),
+            ),
+            masterVolume = 0.85f,
+        ),
+        Mix(
+            "Plaza con gente",
+            listOf(
+                layer("crowd", SoundType.CROWD, 0.7f, 0.5f, 0.5f, ParamRange(0.4f, 0.95f)),
+                layer("footsteps", SoundType.FOOTSTEPS, 0.45f, 0.45f, 0.4f, ParamRange(0.2f, 0.7f)),
+                layer("cars", SoundType.CARS, 0.35f, 0.4f, 0.5f, ParamRange(0.15f, 0.6f)),
+                layer("birds", SoundType.BIRDS, 0.2f, 0.4f, 0.55f, ParamRange(0.1f, 0.5f)),
+            ),
+        ),
+        Mix(
+            "Puente de mando",
+            listOf(
+                layer("engine", SoundType.ENGINE, 0.7f, 0.5f, 0.4f, ParamRange(0.5f, 0.9f), ParamRange(0.35f, 0.6f), ParamRange(0.3f, 0.5f)),
+                layer("bridge", SoundType.BRIDGE, 0.55f, 0.4f, 0.5f, ParamRange(0.25f, 0.8f)),
+                layer("pad", SoundType.PAD, 0.2f, 0.3f, 0.3f, ParamRange(0.1f, 0.4f)),
+            ),
+        ),
+        Mix(
+            "Sala de máquinas",
+            listOf(
+                layer("engine", SoundType.ENGINE, 0.85f, 0.6f, 0.35f, ParamRange(0.6f, 1f), ParamRange(0.45f, 0.8f), ParamRange(0.25f, 0.45f)),
+                layer("brown", SoundType.BROWN, 0.3f, 0.3f, 0.3f, ParamRange(0.1f, 0.5f)),
+                layer("bridge", SoundType.BRIDGE, 0.2f, 0.3f, 0.5f, ParamRange(0.1f, 0.4f)),
+            ),
+        ),
     )
 }

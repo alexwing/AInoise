@@ -111,6 +111,11 @@
     <string name="sound_waves">파도</string>
     <string name="sound_underwater">물속</string>
     <string name="sound_city">도시</string>
+    <string name="sound_cars">멀리 지나는 차</string>
+    <string name="sound_crowd">군중의 웅성거림</string>
+    <string name="sound_footsteps">발소리</string>
+    <string name="sound_engine">우주선 엔진</string>
+    <string name="sound_bridge">함교 콘솔</string>
     <string name="sound_crickets">귀뚜라미</string>
     <string name="sound_birds">새소리</string>
     <string name="sound_frogs">개구리</string>
@@ -135,4 +140,8 @@
     <string name="preset_bowls">싱잉볼</string>
     <string name="preset_zen_garden">선(禪) 정원</string>
     <string name="preset_drift">표류</string>
+    <string name="preset_night_city">밤의 도시</string>
+    <string name="preset_busy_square">붐비는 광장</string>
+    <string name="preset_starship_bridge">우주선 함교</string>
+    <string name="preset_engine_room">기관실</string>
 </resources>

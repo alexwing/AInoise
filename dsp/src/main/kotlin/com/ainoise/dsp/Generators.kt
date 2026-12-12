@@ -77,6 +77,11 @@ internal fun createGeneratorImpl(type: SoundType, sampleRate: Int, seed: Long): 
         SoundType.WAVES -> pair { c, own, right -> WavesChannel(sr, c, own, right) }
         SoundType.UNDERWATER -> pair { c, own, right -> UnderwaterChannel(sr, c, own, right) }
         SoundType.CITY -> pair { c, own, right -> CityChannel(sr, own, c, right) }
+        SoundType.CARS -> pair { c, own, right -> CarsChannel(sr, own, c, right) }
+        SoundType.CROWD -> pair { _, own, _ -> CrowdChannel(sr, own) }
+        SoundType.FOOTSTEPS -> pair { c, own, right -> FootstepsChannel(sr, own, c, right) }
+        SoundType.ENGINE -> pair { c, own, right -> EngineChannel(sr, c, own, right) }
+        SoundType.BRIDGE -> pair { c, _, right -> BridgeChannel(sr, c, right) }
         SoundType.CRICKETS -> pair { c, _, right -> CricketsChannel(sr, c, right) }
         SoundType.BIRDS -> pair { c, _, right -> BirdsChannel(sr, c, right) }
         SoundType.FROGS -> pair { c, _, right -> FrogsChannel(sr, c, right) }

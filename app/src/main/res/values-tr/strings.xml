@@ -101,6 +101,11 @@
     <string name="sound_waves">Dalgalar</string>
     <string name="sound_underwater">Su altı</string>
     <string name="sound_city">Şehir</string>
+    <string name="sound_cars">Uzaktaki arabalar</string>
+    <string name="sound_crowd">Kalabalık uğultusu</string>
+    <string name="sound_footsteps">Adım sesleri</string>
+    <string name="sound_engine">Uzay gemisi motoru</string>
+    <string name="sound_bridge">Komuta köprüsü konsolu</string>
     <string name="sound_crickets">Cırcır böcekleri</string>
     <string name="sound_birds">Kuşlar</string>
     <string name="sound_frogs">Kurbağalar</string>
@@ -124,4 +129,8 @@
     <string name="preset_bowls">Tibet çanakları</string>
     <string name="preset_zen_garden">Zen bahçesi</string>
     <string name="preset_drift">Sürüklenme</string>
+    <string name="preset_night_city">Gece şehri</string>
+    <string name="preset_busy_square">Kalabalık meydan</string>
+    <string name="preset_starship_bridge">Komuta köprüsü</string>
+    <string name="preset_engine_room">Makine dairesi</string>
 </resources>

@@ -24,6 +24,11 @@ enum class SoundType(
     WAVES("Olas", 0.4f, 0.4f, 0.2f),
     UNDERWATER("Submarino", 0.7f, 0.3f, 0.0f),
     CITY("Ciudad", 0.6f, 0.35f, 0.05f),
+    CARS("Coches lejanos", 0.55f, 0.35f, 0.1f),
+    CROWD("Murmullo de gente", 0.25f, 0.6f, 0.15f),
+    FOOTSTEPS("Pasos", 0.6f, 0.3f, 0.1f),
+    ENGINE("Motor de nave", 0.8f, 0.2f, 0.0f),
+    BRIDGE("Puente de mando", 0.0f, 0.35f, 0.65f),
     CRICKETS("Grillos", 0.0f, 0.2f, 0.8f),
     BIRDS("Pájaros", 0.0f, 0.4f, 0.6f),
     FROGS("Ranas", 0.2f, 0.7f, 0.1f),
@@ -73,8 +78,9 @@ data class Mix(
 /**
  * Generador procedural de una capa. Sin bucles ni muestras pregrabadas: cada bloque se sintetiza.
  * Determinista para una misma semilla. Nivel nominal: RMS ≈ 0.2 con intensity = 0.5; nunca |x| > 1.
- * Excepción: los tipos dispersos (CRICKETS, BIRDS, FROGS, BOWLS, CHIMES) son eventos con pausas y su nivel
- * se fija en una ventana larga (30-60 s): RMS ≈ 0.03 con intensity = 0.5 y picos de hasta ~0.6.
+ * Excepción: los tipos dispersos (CARS, FOOTSTEPS, BRIDGE, CRICKETS, BIRDS, FROGS, BOWLS, CHIMES) son eventos
+ * con pausas y su nivel se fija en una ventana larga (30-60 s): RMS ≈ 0.03 con intensity = 0.5 y picos de
+ * hasta ~0.6. Los continuos (CROWD, ENGINE, junto al resto) siguen el nivel nominal RMS ≈ 0.2.
  * L y R deben estar decorrelados (imagen estéreo ancha).
  */
 interface SoundGenerator {

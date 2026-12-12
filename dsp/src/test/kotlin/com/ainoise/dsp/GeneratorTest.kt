@@ -35,7 +35,10 @@ class GeneratorTest {
         0f to 0f, 0f to 1f, 0.5f to 0.5f, 1f to 0f, 1f to 1f, 0.5f to 0f, 0.5f to 1f,
     )
 
-    private val sparse = setOf(SoundType.CRICKETS, SoundType.BIRDS, SoundType.FROGS, SoundType.BOWLS, SoundType.CHIMES)
+    private val sparse = setOf(
+        SoundType.CARS, SoundType.FOOTSTEPS, SoundType.BRIDGE,
+        SoundType.CRICKETS, SoundType.BIRDS, SoundType.FROGS, SoundType.BOWLS, SoundType.CHIMES,
+    )
 
     @Test
     fun allTypesAreSaneAndLevelled() {

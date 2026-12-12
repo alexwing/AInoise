@@ -27,6 +27,11 @@ fun soundColor(type: SoundType): Int = when (type) {
     SoundType.PINK -> 0xFF84506E
     SoundType.WHITE -> 0xFF7B8392
     SoundType.CITY -> 0xFF5E6474
+    SoundType.CARS -> 0xFF8E4A3C
+    SoundType.CROWD -> 0xFF4B4E8C
+    SoundType.FOOTSTEPS -> 0xFF7A6A55
+    SoundType.ENGINE -> 0xFF3B4A55
+    SoundType.BRIDGE -> 0xFF3D8FA8
     SoundType.CRICKETS -> 0xFF2F4D37
     SoundType.BIRDS -> 0xFF7D8B3F
     SoundType.FROGS -> 0xFF3E7A4E

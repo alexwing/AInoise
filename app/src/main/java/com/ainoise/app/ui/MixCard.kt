@@ -273,6 +273,11 @@ private fun DrawScope.drawMotif(type: SoundType, phase: Float, ink: Color) {
         SoundType.PINK -> drawGrain(phase, ink, count = 60, radius = 1.5f)
         SoundType.BROWN -> drawGrain(phase, ink, count = 36, radius = 2.4f)
         SoundType.CITY -> drawCity(phase, ink)
+        SoundType.CARS -> drawCars(phase, ink)
+        SoundType.CROWD -> drawCrowd(phase, ink)
+        SoundType.FOOTSTEPS -> drawFootsteps(phase, ink)
+        SoundType.ENGINE -> drawEngine(phase, ink)
+        SoundType.BRIDGE -> drawBridge(phase, ink)
         SoundType.CRICKETS -> drawCrickets(phase, ink)
         SoundType.BIRDS -> drawBirds(phase, ink)
         SoundType.FROGS -> drawFrogs(phase, ink)
@@ -486,5 +491,111 @@ private fun DrawScope.drawAurora(phase: Float, ink: Color) {
             if (s == 0) path.moveTo(x, y) else path.lineTo(x, y)
         }
         drawPath(path, ink.copy(alpha = 0.06f + 0.02f * j), style = Stroke(width = size.height * 0.10f, cap = StrokeCap.Round))
+    }
+}
+
+/** Dos faros con su estela, pasando de izquierda a derecha por tres carriles. */
+private fun DrawScope.drawCars(phase: Float, ink: Color) {
+    val trail = size.width * 0.12f
+    val gap = size.height * 0.06f
+    for (i in 0 until 3) {
+        val x = ((unit(i, 90) + phase * (1 + i % 2)) % 1f) * (size.width + trail) - trail
+        val y = size.height * (0.3f + 0.22f * i)
+        drawLine(
+            color = ink.copy(alpha = 0.10f),
+            start = Offset(x - trail, y),
+            end = Offset(x, y),
+            strokeWidth = 2f * density,
+            cap = StrokeCap.Round,
+        )
+        drawCircle(ink.copy(alpha = 0.22f), radius = 2.2f * density, center = Offset(x, y - gap / 2))
+        drawCircle(ink.copy(alpha = 0.22f), radius = 2.2f * density, center = Offset(x, y + gap / 2))
+    }
+}
+
+/** Cuatro siluetas (cabeza y hombros) que se balancean ligeramente, a distinta altura de vuelta. */
+private fun DrawScope.drawCrowd(phase: Float, ink: Color) {
+    val r = size.minDimension * 0.11f
+    val headR = r * 0.45f
+    for (k in 0 until 4) {
+        val cx = size.width * (0.14f + 0.24f * k) + (unit(k, 91) - 0.5f) * size.width * 0.05f
+        val bob = sin((phase * (1 + k % 2) + unit(k, 92)) * 2f * PI.toFloat()) * size.height * 0.02f
+        val shoulderY = size.height * 0.92f + bob
+        val alpha = 0.14f + 0.06f * unit(k, 93)
+        drawArc(
+            color = ink.copy(alpha = alpha),
+            startAngle = 180f,
+            sweepAngle = 180f,
+            useCenter = true,
+            topLeft = Offset(cx - r, shoulderY - r),
+            size = Size(2f * r, 2f * r),
+        )
+        drawCircle(ink.copy(alpha = alpha), radius = headR, center = Offset(cx, shoulderY - r - headR * 1.2f))
+    }
+}
+
+/** Dos huellas alternas que avanzan por el suelo; el patrón se repite cada vuelta. */
+private fun DrawScope.drawFootsteps(phase: Float, ink: Color) {
+    val n = 6
+    val step = size.width * 0.16f
+    val span = n * step
+    val origin = (size.width - span) / 2f
+    val fw = size.minDimension * 0.10f
+    val fh = size.minDimension * 0.22f
+    for (i in 0 until n) {
+        val x = origin + ((i * step - phase * 2f * step) % span + span) % span
+        val y = size.height * (if (i % 2 == 0) 0.38f else 0.62f)
+        drawOval(
+            color = ink.copy(alpha = 0.16f),
+            topLeft = Offset(x - fw / 2f, y - fh / 2f),
+            size = Size(fw, fh),
+        )
+    }
+}
+
+/** Núcleo que pulsa, un anillo fijo y ondas concéntricas que salen de él. */
+private fun DrawScope.drawEngine(phase: Float, ink: Color) {
+    val c = Offset(size.width * 0.5f, size.height * 0.5f)
+    val r0 = size.minDimension * 0.07f
+    val r1 = size.minDimension * 0.2f
+    val pulse = 0.5f + 0.5f * sin(phase * 2f * PI.toFloat())
+    drawCircle(ink.copy(alpha = 0.16f + 0.10f * pulse), radius = r0 * (0.9f + 0.2f * pulse), center = c)
+    drawCircle(ink.copy(alpha = 0.16f), radius = r1, center = c, style = Stroke(width = 1.6f * density))
+    for (k in 0 until 3) {
+        val rip = (k / 3f + phase) % 1f
+        drawCircle(
+            color = ink.copy(alpha = 0.14f * (1f - rip)),
+            radius = r1 + (size.minDimension * 0.5f - r1) * rip,
+            center = c,
+            style = Stroke(width = 1.2f * density),
+        )
+    }
+}
+
+/** Pantalla de consola con tres barras que suben y bajan, como indicadores de un puente de mando. */
+private fun DrawScope.drawBridge(phase: Float, ink: Color) {
+    val left = size.width * 0.2f
+    val top = size.height * 0.22f
+    val w = size.width * 0.6f
+    val h = size.height * 0.56f
+    drawRoundRect(
+        color = ink.copy(alpha = 0.16f),
+        topLeft = Offset(left, top),
+        size = Size(w, h),
+        cornerRadius = CornerRadius(6f * density),
+        style = Stroke(width = 1.4f * density),
+    )
+    val barW = w * 0.14f
+    val bottom = top + h * 0.88f
+    for (j in 0 until 3) {
+        val x = left + w * (2 * j + 1) / 6f - barW / 2f
+        val level = 0.5f + 0.5f * sin((phase * (1 + j % 2) + unit(j, 96)) * 2f * PI.toFloat())
+        val barH = h * (0.25f + 0.55f * level)
+        drawRoundRect(
+            color = ink.copy(alpha = 0.18f),
+            topLeft = Offset(x, bottom - barH),
+            size = Size(barW, barH),
+            cornerRadius = CornerRadius(2f * density),
+        )
     }
 }

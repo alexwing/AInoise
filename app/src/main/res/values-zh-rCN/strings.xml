@@ -111,6 +111,11 @@
     <string name="sound_waves">海浪</string>
     <string name="sound_underwater">水下</string>
     <string name="sound_city">城市</string>
+    <string name="sound_cars">远处的车</string>
+    <string name="sound_crowd">人群低语</string>
+    <string name="sound_footsteps">脚步声</string>
+    <string name="sound_engine">飞船引擎</string>
+    <string name="sound_bridge">舰桥控制台</string>
     <string name="sound_crickets">蟋蟀</string>
     <string name="sound_birds">鸟鸣</string>
     <string name="sound_frogs">蛙鸣</string>
@@ -135,4 +140,8 @@
     <string name="preset_bowls">颂钵</string>
     <string name="preset_zen_garden">禅意庭院</string>
     <string name="preset_drift">漂流</string>
+    <string name="preset_night_city">夜晚的城市</string>
+    <string name="preset_busy_square">热闹的广场</string>
+    <string name="preset_starship_bridge">飞船舰桥</string>
+    <string name="preset_engine_room">机舱</string>
 </resources>

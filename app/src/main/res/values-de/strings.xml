@@ -111,6 +111,11 @@
     <string name="sound_waves">Wellen</string>
     <string name="sound_underwater">Unterwasser</string>
     <string name="sound_city">Stadt</string>
+    <string name="sound_cars">Ferne Autos</string>
+    <string name="sound_crowd">Menschenmurmeln</string>
+    <string name="sound_footsteps">Schritte</string>
+    <string name="sound_engine">Raumschiff-Motor</string>
+    <string name="sound_bridge">Brückenkonsole</string>
     <string name="sound_crickets">Grillen</string>
     <string name="sound_birds">Vögel</string>
     <string name="sound_frogs">Frösche</string>
@@ -135,4 +140,8 @@
     <string name="preset_bowls">Klangschalen</string>
     <string name="preset_zen_garden">Zen-Garten</string>
     <string name="preset_drift">Treiben</string>
+    <string name="preset_night_city">Stadt bei Nacht</string>
+    <string name="preset_busy_square">Belebter Platz</string>
+    <string name="preset_starship_bridge">Raumschiffbrücke</string>
+    <string name="preset_engine_room">Maschinenraum</string>
 </resources>

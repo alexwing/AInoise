@@ -111,6 +111,11 @@
     <string name="sound_waves">أمواج</string>
     <string name="sound_underwater">تحت الماء</string>
     <string name="sound_city">مدينة</string>
+    <string name="sound_cars">سيارات بعيدة</string>
+    <string name="sound_crowd">همهمة الحشود</string>
+    <string name="sound_footsteps">خطوات</string>
+    <string name="sound_engine">محرك السفينة الفضائية</string>
+    <string name="sound_bridge">جسر القيادة</string>
     <string name="sound_crickets">صراصير الليل</string>
     <string name="sound_birds">طيور</string>
     <string name="sound_frogs">ضفادع</string>
@@ -135,4 +140,8 @@
     <string name="preset_bowls">الأوعية التبتية</string>
     <string name="preset_zen_garden">حديقة زن</string>
     <string name="preset_drift">انجراف</string>
+    <string name="preset_night_city">مدينة الليل</string>
+    <string name="preset_busy_square">ساحة مزدحمة</string>
+    <string name="preset_starship_bridge">جسر القيادة</string>
+    <string name="preset_engine_room">غرفة المحركات</string>
 </resources>

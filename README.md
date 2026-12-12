@@ -17,14 +17,15 @@ whatever is going on around you — then settle back down when it gets quiet aga
 
 ## Features
 
-- **14 procedural sounds** in five families:
+- **19 procedural sounds** in six families:
   - *Noise*: white, pink, brown
   - *Nature*: rain, wind, waves, underwater
-  - *City*: distant traffic
+  - *City*: distant traffic, distant cars passing, crowd murmur, footsteps
   - *Animals*: crickets, birds, frogs
   - *Instruments*: singing bowls, wind chimes, ambient pad
+  - *Starship*: engine hum, bridge console beeps
 - **Layered mixes.** Combine up to 12 layers, each with its own volume, intensity and frequency (tone).
-- **17 built-in mixes**, plus your own: save, rename, duplicate and delete.
+- **21 built-in mixes**, plus your own: save, rename, duplicate and delete.
 - **Adaptive mode.** The microphone measures the ambient level in three bands; each layer moves between
   the minimum and maximum you set, with separate reaction times for rising and falling noise. The app
   subtracts its own output from what the microphone hears, so it does not chase itself.
@@ -99,7 +100,7 @@ The `dsp` module ships a few developer tasks:
 
 Each generator is a small synthesis model rather than a sample player: filtered noise for the coloured
 noises, a noise bed plus Poisson-distributed droplets for rain, state-variable filters swept by slow
-gusts for wind, modal resonators for bowls and chimes, pulsed carriers for crickets and frogs. Everything
+gusts for wind, modal resonators for bowls and chimes, soft trills of tree crickets, and pulsed frog croaks shaped by formants. Everything
 runs on the audio thread without allocating memory, and all parameter changes are smoothed so nothing
 clicks.
 

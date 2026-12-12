@@ -111,6 +111,11 @@
     <string name="sound_waves">Ondas</string>
     <string name="sound_underwater">Subaquático</string>
     <string name="sound_city">Cidade</string>
+    <string name="sound_cars">Carros distantes</string>
+    <string name="sound_crowd">Murmúrio de multidão</string>
+    <string name="sound_footsteps">Passos</string>
+    <string name="sound_engine">Motor da nave</string>
+    <string name="sound_bridge">Console da ponte</string>
     <string name="sound_crickets">Grilos</string>
     <string name="sound_birds">Pássaros</string>
     <string name="sound_frogs">Sapos</string>
@@ -135,4 +140,8 @@
     <string name="preset_bowls">Tigelas tibetanas</string>
     <string name="preset_zen_garden">Jardim zen</string>
     <string name="preset_drift">À deriva</string>
+    <string name="preset_night_city">Cidade à noite</string>
+    <string name="preset_busy_square">Praça movimentada</string>
+    <string name="preset_starship_bridge">Ponte de comando</string>
+    <string name="preset_engine_room">Sala de máquinas</string>
 </resources>

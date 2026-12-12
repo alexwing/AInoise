@@ -7,11 +7,11 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Los siete tipos de escena: ciudad, grillos, pájaros, ranas, cuencos, campanillas y pad. */
+/** Los tipos de escena: ciudad (y sus coches, murmullo y pasos), motor y puente de nave, grillos, pájaros, ranas, cuencos, campanillas y pad. */
 class ScapeGeneratorTest {
     private val newTypes = listOf(
-        SoundType.CITY, SoundType.CRICKETS, SoundType.BIRDS, SoundType.FROGS,
-        SoundType.BOWLS, SoundType.CHIMES, SoundType.PAD,
+        SoundType.CITY, SoundType.CARS, SoundType.CROWD, SoundType.FOOTSTEPS, SoundType.ENGINE, SoundType.BRIDGE,
+        SoundType.CRICKETS, SoundType.BIRDS, SoundType.FROGS, SoundType.BOWLS, SoundType.CHIMES, SoundType.PAD,
     )
 
     private fun monoOf(s: Stereo): FloatArray = FloatArray(s.l.size) { 0.5f * (s.l[it] + s.r[it]) }
@@ -45,6 +45,22 @@ class ScapeGeneratorTest {
     private fun cv(w: DoubleArray): Double {
         val m = w.average()
         return sqrt(w.map { (it - m) * (it - m) }.average()) / m
+    }
+
+    /** Espectro de la envolvente rectificada (1 kHz de muestreo) y Hz por bin. */
+    private fun envSpectrum(x: FloatArray): Pair<DoubleArray, Double> {
+        val env = FloatArray(x.size / 48) { j -> var m = 0f; for (k in 0 until 48) m += abs(x[j * 48 + k]); m / 48 }
+        return Pair(avgPowerSpectrum(env, 1024), 1000.0 / 1024)
+    }
+
+    /** Frecuencia del bin de máxima potencia entre lo y hi. */
+    private fun peakHz(spec: DoubleArray, binHz: Double, lo: Double, hi: Double): Double {
+        var best = -1
+        for (j in spec.indices) {
+            val f = j * binHz
+            if (f in lo..hi && (best < 0 || spec[j] > spec[best])) best = j
+        }
+        return best * binHz
     }
 
     private fun mono(type: SoundType, seconds: Int, i: Float, t: Float, seed: Long = 3L): FloatArray =
@@ -93,23 +109,41 @@ class ScapeGeneratorTest {
     // --- grillos ---
 
     @Test
-    fun cricketsSitAround4To5kHz() {
+    fun cricketsSitAround2To4kHz() {
+        // O. henryi (2,8 kHz) a O. pini (3,5 kHz): casi toda la energía entre 2.4 y 4 kHz
         val x = mono(SoundType.CRICKETS, 60, 0.5f, 0.5f)
-        val band = share(x, 3600.0, 5600.0)
-        assertTrue(band >= 0.9, "grillos: energía 3.6-5.6 kHz = $band")
+        val band = share(x, 2400.0, 4000.0)
+        assertTrue(band >= 0.85, "grillos: energía 2.4-4 kHz = $band")
     }
 
     @Test
     fun cricketsToneMovesTheCarrier() {
         val lo = centroid(mono(SoundType.CRICKETS, 30, 0.5f, 0f))
         val hi = centroid(mono(SoundType.CRICKETS, 30, 0.5f, 1f))
-        assertTrue(lo in 3500.0..4300.0, "portadora tone 0 = $lo Hz")
-        assertTrue(hi in 5000.0..6000.0, "portadora tone 1 = $hi Hz")
+        assertTrue(lo in 2600.0..3000.0, "portadora tone 0 = $lo Hz")
+        assertTrue(hi in 3300.0..3700.0, "portadora tone 1 = $hi Hz")
+    }
+
+    @Test
+    fun cricketTrillIsAmplitudeModulatedAt35To60Hz() {
+        // intensity 0 canta un solo grillo: la envolvente oscila a su tasa de pulso (40-55 Hz)
+        val (spec, binHz) = envSpectrum(renderGen(SoundType.CRICKETS, 60, 0f, 0.5f, seed = 11L).l)
+        val f = peakHz(spec, binHz, 5.0, 150.0)
+        assertTrue(f in 35.0..60.0, "grillo: modulación de amplitud en $f Hz")
+    }
+
+    @Test
+    fun cricketsAreSoftAt05() {
+        // nivel bajo y sin clics: RMS <= 0.05 a intensity 0.5 y pico muy por debajo de 1
+        val s = renderGen(SoundType.CRICKETS, 60, 0.5f, 0.5f, seed = 11L)
+        assertTrue(rms(s.l) <= 0.05, "grillos: RMS a intensity 0.5 = ${rms(s.l)}")
+        assertTrue(s.l.maxOf { abs(it) } <= 0.3f, "grillos: pico ${s.l.maxOf { abs(it) }}")
     }
 
     @Test
     fun cricketsPauseAndGrowWithIntensity() {
-        val few = renderGen(SoundType.CRICKETS, 60, 0.2f, 0.5f, seed = 6L).l
+        // a intensity 0 canta un grillo en frases de 3-9 s con pausas: hay ventanas de 50 ms casi mudas
+        val few = renderGen(SoundType.CRICKETS, 60, 0f, 0.5f, seed = 11L).l
         val w = windowRms(few, SR / 20)
         val peak = w.max()
         val quiet = w.count { it < 0.05 * peak }.toDouble() / w.size
@@ -155,9 +189,10 @@ class ScapeGeneratorTest {
 
     @Test
     fun frogsLiveInTheLowMids() {
+        // f1 en 380-900 Hz, f2 ~2.2-2.6 veces mayor y paso bajo a 2.75 kHz: el grueso entre 250 Hz y 3 kHz
         val x = mono(SoundType.FROGS, 60, 0.5f, 0.5f)
-        val band = share(x, 250.0, 2500.0)
-        assertTrue(band >= 0.9, "ranas: energía 250-2500 Hz = $band")
+        val band = share(x, 250.0, 3000.0)
+        assertTrue(band >= 0.9, "ranas: energía 250-3000 Hz = $band")
         val lo = centroid(mono(SoundType.FROGS, 60, 0.5f, 0f))
         val hi = centroid(mono(SoundType.FROGS, 60, 0.5f, 1f))
         assertTrue(hi > 1.3 * lo, "registro: centroide tone 1 = $hi, tone 0 = $lo")
@@ -165,18 +200,34 @@ class ScapeGeneratorTest {
 
     @Test
     fun frogsCroakInPulses() {
-        // la modulación de amplitud (22-55 Hz) se ve en la envolvente rectificada: pico entre 20 y 60 Hz
-        val x = renderGen(SoundType.FROGS, 60, 0.8f, 0.5f, seed = 7L).l
-        val env = FloatArray(x.size / 48) { j -> var m = 0f; for (k in 0 until 48) m += abs(x[j * 48 + k]); m / 48 } // 1 kHz
-        val spec = avgPowerSpectrum(env, 1024)
-        val binHz = 1000.0 / 1024
-        var inBand = 0.0
-        var below = 0.0
-        for (j in spec.indices) {
-            val f = j * binHz
-            if (f in 20.0..60.0) inBand += spec[j] else if (f in 3.0..15.0) below += spec[j]
+        // cada croar es un tren de pulsos (periodo 22-55 ms): la envolvente tiene su pico entre 18 y 45 Hz
+        val (spec, binHz) = envSpectrum(renderGen(SoundType.FROGS, 60, 0.5f, 0.5f, seed = 11L).l)
+        val f = peakHz(spec, binHz, 10.0, 60.0)
+        assertTrue(f in 18.0..45.0, "ranas: periodicidad de pulsos = $f Hz")
+    }
+
+    @Test
+    fun frogsRestBetweenCalls() {
+        // intensity 0: las ranas se turnan y, entre dos llamadas, la envolvente cae a casi cero al menos 1 s
+        val w = windowRms(renderGen(SoundType.FROGS, 120, 0f, 0.5f, seed = 11L).l, SR / 100) // ventanas de 10 ms
+        val peak = w.max()
+        val runs = ArrayList<Int>()
+        var run = 0
+        var seenSound = false
+        for (v in w) {
+            if (v < 0.01 * peak) {
+                run++
+            } else {
+                if (seenSound && run > 0) runs.add(run)
+                seenSound = true
+                run = 0
+            }
         }
-        assertTrue(inBand > 0.5 * below, "ranas: modulación 20-60 Hz = $inBand, 3-15 Hz = $below")
+        // los huecos entre pulsos de una llamada duran < 60 ms; por encima de 0.2 s son silencios entre llamadas
+        val calls = runs.filter { it >= 20 }
+        assertTrue(calls.size >= 10, "ranas: solo ${calls.size} silencios entre llamadas")
+        val shortest = calls.min() / 100.0
+        assertTrue(shortest >= 0.95, "ranas: silencio más corto entre llamadas = $shortest s")
     }
 
     @Test
@@ -375,10 +426,13 @@ class ScapeGeneratorTest {
     @Test
     fun factoryPresetsAreComplete() {
         val names = Presets.all.map { it.name }
-        assertEquals(17, names.size)
+        assertEquals(21, names.size)
         assertEquals(names.size, names.toSet().size, "nombres repetidos")
         assertEquals(
-            listOf("Ciudad lejana", "Lluvia en la ciudad", "Noche de verano", "Amanecer en el bosque", "Cuencos", "Jardín zen", "Deriva"),
+            listOf(
+                "Ciudad lejana", "Lluvia en la ciudad", "Noche de verano", "Amanecer en el bosque", "Cuencos", "Jardín zen", "Deriva",
+                "Ciudad de noche", "Plaza con gente", "Puente de mando", "Sala de máquinas",
+            ),
             names.drop(10),
         )
         for (mix in Presets.all) {

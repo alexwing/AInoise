@@ -20,6 +20,11 @@ fun soundTypeLabelRes(type: SoundType): Int = when (type) {
     SoundType.WAVES -> R.string.sound_waves
     SoundType.UNDERWATER -> R.string.sound_underwater
     SoundType.CITY -> R.string.sound_city
+    SoundType.CARS -> R.string.sound_cars
+    SoundType.CROWD -> R.string.sound_crowd
+    SoundType.FOOTSTEPS -> R.string.sound_footsteps
+    SoundType.ENGINE -> R.string.sound_engine
+    SoundType.BRIDGE -> R.string.sound_bridge
     SoundType.CRICKETS -> R.string.sound_crickets
     SoundType.BIRDS -> R.string.sound_birds
     SoundType.FROGS -> R.string.sound_frogs
@@ -48,6 +53,10 @@ fun factoryMixNameRes(key: String): Int? = when (key) {
     "Cuencos" -> R.string.preset_bowls
     "Jardín zen" -> R.string.preset_zen_garden
     "Deriva" -> R.string.preset_drift
+    "Ciudad de noche" -> R.string.preset_night_city
+    "Plaza con gente" -> R.string.preset_busy_square
+    "Puente de mando" -> R.string.preset_starship_bridge
+    "Sala de máquinas" -> R.string.preset_engine_room
     else -> null
 }
 

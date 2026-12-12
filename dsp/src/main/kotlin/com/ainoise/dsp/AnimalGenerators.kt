@@ -4,6 +4,7 @@ import java.util.Arrays
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.pow
 import kotlin.math.sin
 
@@ -18,12 +19,11 @@ import kotlin.math.sin
  */
 
 private const val CRICKETS = 6
-private const val CRICKET_LEVEL = 0.26f // pulso a plena amplitud
-private const val PULSE_DUTY = 0.7f // fracción del periodo de pulso con sonido
+private const val CRICKET_LEVEL = 0.06f // amplitud de un grillo a plena intensidad
 private const val BIRDS_POOL = 3
 private const val BIRD_LEVEL = 0.28f
 private const val FROGS = 8
-private const val FROG_LEVEL = 0.38f
+private const val FROG_LEVEL = 0.64f
 private const val TWO_PI = 2.0 * PI
 
 /** Suma en d[0 until n] un fasor (c, s en st[0], st[1]; cr, rs = cos y sen del giro por muestra) con ganancia g0 -> g1. harm mezcla el 2º armónico. */
@@ -45,16 +45,54 @@ private fun spin(d: FloatArray, n: Int, st: FloatArray, cr: Float, rs: Float, g0
     st[1] = s * f
 }
 
+/**
+ * Como spin, pero cada pulso de rana es un estallido: st[2] es la envolvente del pulso (1 al empezar, decae
+ * por muestra con `decay`) y st[3] la rampa de ataque (sube `att` por muestra hasta 1, así que el pulso nace
+ * sin chasquido). El fasor no se reinicia: solo cambia la envolvente. Sin reservas de memoria.
+ */
+private fun pulseSpin(d: FloatArray, n: Int, st: FloatArray, cr: Float, rs: Float, decay: Float, att: Float, g0: Float, g1: Float, mul: Float) {
+    var c = st[0]
+    var s = st[1]
+    var pe = st[2]
+    var ramp = st[3]
+    var g = g0
+    val gs = (g1 - g0) / n
+    for (i in 0 until n) {
+        val nc = c * cr - s * rs
+        s = s * cr + c * rs
+        c = nc
+        pe *= decay
+        if (pe < 1e-5f) pe = 0f // corta la cola antes de los denormales
+        ramp += att
+        if (ramp > 1f) ramp = 1f
+        g += gs
+        d[i] += s * pe * ramp * g * mul
+    }
+    val m = c * c + s * s
+    val f = 1.5f - 0.5f * m // renormaliza el fasor como spin (m ~ 1)
+    st[0] = c * f
+    st[1] = s * f
+    st[2] = pe
+    st[3] = ramp
+}
+
+/*
+ * Grillos arborícolas (Oecanthus): trino continuo, senoide casi pura con modulación de amplitud suave a la
+ * tasa de pulso (40-55 Hz, profundidad 0.6-0.8), sin clics. Referencias: O. pini, 45 pulsos/s a 3,5 kHz;
+ * O. laricis, 37 p/s a 3,4 kHz; O. henryi, portadora 2,8 kHz (rango 2,4-3,3 kHz). Frases de 3-9 s con fade
+ * de 0.4-0.8 s y pausas de 1.5-5 s entre frases. Cada grillo lleva un destune de ±3 %.
+ */
 internal class CricketsChannel(sr: Double, eventSeed: Long, private val right: Boolean) : SmoothChannel(sr) {
     private val ev = Array(CRICKETS) { Rng(eventSeed + 100L + it) } // un flujo por grillo, igual en L y R
-    private val on = BooleanArray(CRICKETS) // en mitad de un gorjeo
+    private val on = BooleanArray(CRICKETS) // en una frase
     private val wait = FloatArray(CRICKETS) // segundos de silencio que quedan
-    private val pp = FloatArray(CRICKETS) // fase del pulso, 0..1
-    private val pulse = IntArray(CRICKETS)
-    private val pulses = IntArray(CRICKETS) // pulsos del gorjeo actual
-    private val chirps = IntArray(CRICKETS) // gorjeos que quedan en la racha
-    private val rate = FloatArray(CRICKETS) // pulsos por segundo
-    private val freqMul = FloatArray(CRICKETS)
+    private val t = FloatArray(CRICKETS) // segundos desde el inicio de la frase
+    private val dur = FloatArray(CRICKETS) // duración de la frase
+    private val fade = FloatArray(CRICKETS) // duración del fade in y del fade out
+    private val amHz = FloatArray(CRICKETS) // tasa de la modulación de amplitud
+    private val amDepth = FloatArray(CRICKETS)
+    private val amPh = FloatArray(CRICKETS) // fase de la modulación, en vueltas
+    private val freqMul = FloatArray(CRICKETS) // destune de ±3 %
     private val amp = FloatArray(CRICKETS)
     private val gain = FloatArray(CRICKETS) // amplitud x panorama en este canal
     private val cr = FloatArray(CRICKETS)
@@ -68,12 +106,13 @@ internal class CricketsChannel(sr: Double, eventSeed: Long, private val right: B
     init {
         for (k in 0 until CRICKETS) {
             val r = ev[k]
-            rate[k] = 24f + 18f * r.nextFloat()
-            freqMul[k] = 0.94f + 0.12f * r.nextFloat()
+            amHz[k] = 40f + 15f * r.nextFloat()
+            amDepth[k] = 0.6f + 0.2f * r.nextFloat()
+            amPh[k] = r.nextFloat()
+            freqMul[k] = 0.97f + 0.06f * r.nextFloat()
             amp[k] = 0.55f + 0.45f * r.nextFloat()
             gain[k] = panGain(r.nextFloat(), right)
-            wait[k] = r.nextFloat() * 1.5f
-            chirps[k] = 3 + (r.nextFloat() * 8).toInt()
+            wait[k] = r.nextFloat() * 1.5f // el grillo 0 siempre canta en los primeros 1.5 s
             val a = r.nextFloat() * TWO_PI + (if (right) PI / 2 else 0.0)
             ph[k][0] = cos(a).toFloat()
             ph[k][1] = sin(a).toFloat()
@@ -84,7 +123,7 @@ internal class CricketsChannel(sr: Double, eventSeed: Long, private val right: B
         val dt = (n / sr).toFloat()
         if (abs(tone - lastTone) > 0.001f) {
             lastTone = tone
-            val base = 3800.0 + 1700.0 * tone // portadora de los grillos
+            val base = 2800.0 + 700.0 * tone // portadora: 2,8 kHz (O. henryi) a 3,5 kHz (O. pini)
             for (k in 0 until CRICKETS) {
                 val w = TWO_PI * base * freqMul[k] / sr
                 cr[k] = cos(w).toFloat()
@@ -102,35 +141,28 @@ internal class CricketsChannel(sr: Double, eventSeed: Long, private val right: B
                 if (wait[k] <= 0f) {
                     if (k < singing) {
                         on[k] = true
-                        pp[k] = 0f
-                        pulse[k] = 0
-                        pulses[k] = 3 + (r.nextFloat() * 3).toInt()
+                        t[k] = 0f
+                        dur[k] = 3f + 6f * r.nextFloat()
+                        fade[k] = 0.4f + 0.4f * r.nextFloat()
                     } else {
                         wait[k] = 0.5f + r.nextFloat()
                     }
                 }
                 continue
             }
-            pp[k] += dt * rate[k]
-            if (pp[k] >= 1f) {
-                pp[k] -= 1f
-                pulse[k]++
-                if (pulse[k] >= pulses[k]) {
-                    on[k] = false
-                    chirps[k]--
-                    if (chirps[k] <= 0) {
-                        chirps[k] = 3 + (r.nextFloat() * 8).toInt()
-                        wait[k] = 1.5f + 4.5f * r.nextFloat() // pausa larga entre rachas
-                    } else {
-                        wait[k] = 0.25f + 0.6f * r.nextFloat()
-                    }
-                    g1[k] = 0f
-                    continue
-                }
+            if (k >= singing && dur[k] - t[k] > fade[k]) dur[k] = t[k] + fade[k] // al bajar intensity, fade out
+            t[k] += dt
+            if (t[k] >= dur[k]) {
+                on[k] = false
+                wait[k] = 1.5f + 3.5f * r.nextFloat() // pausa entre frases
+                g1[k] = 0f
+                continue
             }
-            val env = if (pp[k] < PULSE_DUTY) bell(pp[k] / PULSE_DUTY) else 0f
-            val swell = 0.6f + 0.4f * (pulse[k] + 1) / pulses[k] // el gorjeo crece
-            g1[k] = level * amp[k] * gain[k] * env * swell
+            amPh[k] += dt * amHz[k]
+            if (amPh[k] >= 1f) amPh[k] -= 1f
+            val env = smooth01(t[k] / fade[k]) * smooth01((dur[k] - t[k]) / fade[k])
+            val am = 1f - amDepth[k] * (0.5f - 0.5f * cosTurn(amPh[k]))
+            g1[k] = level * amp[k] * gain[k] * env * am
         }
     }
 
@@ -144,6 +176,7 @@ internal class CricketsChannel(sr: Double, eventSeed: Long, private val right: B
         for (i in 0 until n) out[pos + i] = softLimit(d[i])
     }
 }
+
 
 private const val BIRD_MIN_HZ = 1600f
 private const val BIRD_MAX_HZ = 6500f
@@ -306,104 +339,126 @@ internal class BirdsChannel(sr: Double, eventSeed: Long, private val right: Bool
 }
 
 private const val FROG_GAP_MIN = 1.5f
+private const val FROG_LP_HZ = 2750.0 // paso bajo: coro lejano y suave
+private const val FROG_ATTACK_S = 0.001 // ataque de cada pulso
 
+/*
+ * Ranas (Pelophylax perezi; ranita meridional, Hyla meridionalis): el croar es un tren de pulsos, 3-9 pulsos
+ * a 20-38 pulsos/s (periodo 26-50 ms), y cada pulso es un estallido amortiguado de 3-6 ms que excita dos
+ * formantes: f1 en 380-900 Hz según la rana y el tone (0.75-1.25x), f2 = 2.2-2.6 f1 al 40 %. Las llamadas
+ * caen un 5-12 % de tono, llevan una envolvente que sube y baja, y un 30 % son un glup de 1-2 pulsos más
+ * grave. Pausas de 1.5-7 s entre llamadas y turnos para que no croen a la vez.
+ */
 internal class FrogsChannel(sr: Double, eventSeed: Long, private val right: Boolean) : SmoothChannel(sr) {
-    private val ev = Array(FROGS) { Rng(eventSeed + 200L + it) }
-    private val state = IntArray(FROGS) // 0 callada, 1 croando, 2 pausa entre croares
-    private val timer = FloatArray(FROGS) // segundos que quedan de silencio o de pausa
-    private val croaks = IntArray(FROGS) // croares que quedan en la llamada
-    private val dur = FloatArray(FROGS)
-    private val t = FloatArray(FROGS) // progreso del croar, 0..1
-    private val amPh = FloatArray(FROGS) // fase de la modulación de amplitud, en vueltas
-    private val amHz = FloatArray(FROGS)
+    private val ev = Array(FROGS) { Rng(eventSeed + 200L + it) } // un flujo por rana, igual en L y R
+    private val calling = BooleanArray(FROGS)
+    private val timer = FloatArray(FROGS) // segundos de silencio que quedan
+    private val total = IntArray(FROGS) // pulsos de la llamada
+    private val emitted = IntArray(FROGS) // pulsos ya emitidos
+    private val rate = FloatArray(FROGS) // pulsos por segundo
+    private val pp = FloatArray(FROGS) // fase del pulso, 0..1
+    private val glide = FloatArray(FROGS) // caída de tono a lo largo de la llamada
+    private val callMul = FloatArray(FROGS) // 1, o 0.7 en el glup
     private val fBase = FloatArray(FROGS)
+    private val f2Ratio = FloatArray(FROGS)
+    private val decay = FloatArray(FROGS) // factor por muestra de la envolvente del pulso
     private val amp = FloatArray(FROGS)
-    private val gain = FloatArray(FROGS)
-    private val cr = FloatArray(FROGS)
-    private val rs = FloatArray(FROGS)
-    private val ph = Array(FROGS) { FloatArray(2) }
+    private val gain = FloatArray(FROGS) // amplitud x panorama en este canal
+    private val cr1 = FloatArray(FROGS)
+    private val rs1 = FloatArray(FROGS)
+    private val cr2 = FloatArray(FROGS)
+    private val rs2 = FloatArray(FROGS)
+    private val p1 = Array(FROGS) { FloatArray(4) } // fasor c, s; envolvente del pulso; rampa de ataque
+    private val p2 = Array(FROGS) { FloatArray(4) }
     private val g0 = FloatArray(FROGS)
     private val g1 = FloatArray(FROGS)
     private val dBuf = FloatArray(SUB)
-    private var lastTone = -1f
+    private val att = (1.0 / (FROG_ATTACK_S * sr)).toFloat()
+    private val lpA = onePoleCoef(FROG_LP_HZ, sr).toFloat()
+    private var lpY = 0f
 
     init {
         for (k in 0 until FROGS) {
             val r = ev[k]
-            fBase[k] = 480f + 420f * r.nextFloat()
-            amHz[k] = 22f + 33f * r.nextFloat()
+            fBase[k] = 380f + 520f * r.nextFloat()
+            f2Ratio[k] = 2.2f + 0.4f * r.nextFloat()
+            decay[k] = exp(-1.0 / ((0.003 + 0.003 * r.nextFloat()) * sr)).toFloat() // tau 3-6 ms
             amp[k] = 0.5f + 0.5f * r.nextFloat()
             gain[k] = panGain(r.nextFloat(), right)
-            timer[k] = r.nextFloat() * 4f
+            timer[k] = 0.2f + 1.6f * r.nextFloat() // la rana 0 empieza en los primeros 2 s
             val a = r.nextFloat() * TWO_PI + (if (right) PI / 2 else 0.0)
-            ph[k][0] = cos(a).toFloat()
-            ph[k][1] = sin(a).toFloat()
+            p1[k][0] = cos(a).toFloat()
+            p1[k][1] = sin(a).toFloat()
+            p2[k][0] = p1[k][0]
+            p2[k][1] = p1[k][1]
         }
+    }
+
+    private fun startCall(k: Int, tone: Float) {
+        val r = ev[k]
+        calling[k] = true
+        if (r.nextFloat() < 0.3f) {
+            total[k] = 1 + (r.nextFloat() * 2f).toInt() // glup
+            callMul[k] = 0.7f
+        } else {
+            total[k] = 3 + (r.nextFloat() * 7f).toInt() // llamada: 3-9 pulsos
+            callMul[k] = 1f
+        }
+        rate[k] = 20f + 18f * r.nextFloat()
+        glide[k] = 0.05f + 0.07f * r.nextFloat()
+        emitted[k] = 0
+        pp[k] = 0f
+        // turnos: toda rana en silencio empieza al menos 1 s después de que termine esta llamada
+        val len = total[k] / rate[k]
+        for (j in 0 until FROGS) if (j != k && !calling[j] && timer[j] < len + 1f) timer[j] = len + 1f + 0.5f * ev[j].nextFloat()
+        onset(k, tone)
+    }
+
+    /** Arranca un pulso: la frecuencia baja con el avance de la llamada y la envolvente del pulso vuelve a 1. */
+    private fun onset(k: Int, tone: Float) {
+        emitted[k]++
+        val u = (emitted[k] - 1).toFloat() / total[k]
+        val f = fBase[k] * (0.75f + 0.5f * tone) * callMul[k] * (1f - glide[k] * u)
+        val w1 = TWO_PI * f / sr
+        cr1[k] = cos(w1).toFloat()
+        rs1[k] = sin(w1).toFloat()
+        val w2 = w1 * f2Ratio[k]
+        cr2[k] = cos(w2).toFloat()
+        rs2[k] = sin(w2).toFloat()
+        p1[k][2] = 1f
+        p1[k][3] = 0f
+        p2[k][2] = 1f
+        p2[k][3] = 0f
     }
 
     override fun step(n: Int, intensity: Float, tone: Float) {
         val dt = (n / sr).toFloat()
-        if (abs(tone - lastTone) > 0.001f) {
-            lastTone = tone
-            for (k in 0 until FROGS) {
-                val w = TWO_PI * fBase[k] * (0.75 + 0.5 * tone) / sr // registro 360-1260 Hz
-                cr[k] = cos(w).toFloat()
-                rs[k] = sin(w).toFloat()
-            }
-        }
         val choir = 1.5f + 6.5f * intensity // tamaño del coro
         val level = FROG_LEVEL * (0.6f + 0.8f * intensity)
         for (k in 0 until FROGS) {
-            val r = ev[k]
             g0[k] = g1[k]
-            when (state[k]) {
-                0 -> {
-                    g1[k] = 0f
-                    timer[k] -= dt
-                    if (timer[k] <= 0f) {
-                        if (k < choir) {
-                            state[k] = 1
-                            croaks[k] = 1 + (r.nextFloat() * 3.5f).toInt()
-                            dur[k] = 0.09f + 0.14f * r.nextFloat()
-                            t[k] = 0f
-                            amPh[k] = 0f
-                            val call = croaks[k] * (dur[k] + 0.15f)
-                            // turnos: las demás esperan a que termine esta llamada
-                            for (j in 0 until FROGS) if (j != k && state[j] == 0 && timer[j] < call) timer[j] = call + 0.2f
-                        } else {
-                            timer[k] = 0.5f + r.nextFloat()
-                        }
-                    }
+            if (!calling[k]) {
+                g1[k] = 0f
+                timer[k] -= dt
+                if (timer[k] <= 0f) {
+                    if (k < choir) startCall(k, tone) else timer[k] = 0.5f + ev[k].nextFloat()
                 }
-                1 -> {
-                    t[k] += dt / dur[k]
-                    amPh[k] += dt * amHz[k]
-                    if (t[k] >= 1f) {
-                        croaks[k]--
-                        g1[k] = 0f
-                        if (croaks[k] <= 0) {
-                            state[k] = 0
-                            timer[k] = FROG_GAP_MIN + 6.5f * r.nextFloat()
-                        } else {
-                            state[k] = 2
-                            timer[k] = 0.08f + 0.12f * r.nextFloat()
-                        }
-                    } else {
-                        val am = 1f - 0.85f * (0.5f - 0.5f * cosTurn(amPh[k])) // pulsos de 22-55 Hz
-                        g1[k] = level * amp[k] * gain[k] * bell(t[k]) * am
-                    }
-                }
-                else -> {
-                    g1[k] = 0f
-                    timer[k] -= dt
-                    if (timer[k] <= 0f) {
-                        state[k] = 1
-                        dur[k] = 0.09f + 0.14f * r.nextFloat()
-                        t[k] = 0f
-                        amPh[k] = 0f
-                    }
-                }
+                continue
             }
+            pp[k] += dt * rate[k]
+            if (pp[k] >= 1f) {
+                pp[k] -= 1f
+                if (emitted[k] >= total[k]) {
+                    calling[k] = false
+                    g1[k] = 0f
+                    timer[k] = FROG_GAP_MIN + 5.5f * ev[k].nextFloat()
+                    continue
+                }
+                onset(k, tone)
+            }
+            val u = (emitted[k] - 1 + pp[k]) / total[k] // avance de la llamada, 0..1
+            val hump = 0.6f + 0.4f * (0.5f - 0.5f * cosTurn(u)) // sube y baja sin apagarse del todo
+            g1[k] = level * amp[k] * gain[k] * hump
         }
     }
 
@@ -412,8 +467,14 @@ internal class FrogsChannel(sr: Double, eventSeed: Long, private val right: Bool
         Arrays.fill(d, 0, n, 0f)
         for (k in 0 until FROGS) {
             if (g0[k] == 0f && g1[k] == 0f) continue
-            spin(d, n, ph[k], cr[k], rs[k], g0[k], g1[k], 0.6f)
+            pulseSpin(d, n, p1[k], cr1[k], rs1[k], decay[k], att, g0[k], g1[k], 1f)
+            pulseSpin(d, n, p2[k], cr2[k], rs2[k], decay[k], att, g0[k], g1[k], 0.4f)
         }
-        for (i in 0 until n) out[pos + i] = softLimit(d[i])
+        var y = lpY
+        for (i in 0 until n) {
+            y += lpA * (d[i] - y)
+            out[pos + i] = softLimit(y)
+        }
+        lpY = y
     }
 }
